@@ -1,0 +1,385 @@
+// AksharLabs Studio — Complete 17-Category Nepali Design Pack (100% Original Akshar Branding)
+// Rashifal, 12 Rashi symbols, Mantra, Puja/Vrat, Ekadashi/Purnima, Shubha Sait/Panchang, Graha/Nakshatra
+// ALL strictly belong to: 'धार्मिक, आध्यात्मिक तथा ज्योतिषीय डिजाइन' (NO separate Rashifal category!)
+
+let _c17 = 1;
+const cid = (p = 'c17') => `${p}_${Date.now().toString(36)}_${(_c17++).toString(36)}`;
+
+function L(o = {}) {
+  return {
+    id: o.id || cid(o.type || 'l'),
+    type: 'text',
+    name: 'Layer',
+    x: 100, y: 100, w: 300, h: 100,
+    rotation: 0, opacity: 1, visible: true, locked: false,
+    flipX: false, flipY: false, blendMode: 'normal', radius: 0,
+    ...o,
+  };
+}
+
+export const CAT = {
+  FESTIVAL: 'नेपाली चाडपर्व तथा शुभकामना',
+  PATRO: 'दैनिक पात्रो तथा तिथि',
+  DHARMIK: 'धार्मिक, आध्यात्मिक तथा ज्योतिषीय डिजाइन',
+  CULTURE: 'नेपाली संस्कृति तथा परम्परा',
+  WEDDING: 'विवाह तथा निमन्त्रणा कार्ड',
+  BIRTHDAY: 'जन्मदिन तथा विशेष अवसर',
+  SOCIAL: 'सामाजिक सञ्जालका पोस्ट',
+  QUOTES: 'प्रेरणादायी तथा नेपाली उद्धरण',
+  BUSINESS: 'व्यवसायिक विज्ञापन तथा ब्रान्ड प्रमोशन',
+  NEWS: 'समाचार तथा सार्वजनिक सूचना',
+  EDUCATION: 'शिक्षा तथा जानकारीमूलक डिजाइन',
+  TOURISM: 'पर्यटन तथा नेपालको प्राकृतिक सौन्दर्य',
+  MUSIC: 'सांगीतिक तथा सांस्कृतिक कार्यक्रम',
+  POLITICAL: 'राजनीतिक तथा सामाजिक कार्यक्रम',
+  YOUTUBE: 'YouTube thumbnails',
+  FACEBOOK: 'Facebook covers',
+  INSTAGRAM: 'Instagram posts तथा stories',
+};
+
+export const TEMPLATES_17CAT = [
+  // ═══ 2. दैनिक पात्रो तथा तिथि ═══
+  {
+    id: 'patro-daily-card',
+    keywords: 'patro daily calendar tithi panchang aaja nepali date miti',
+    name: 'आजको दैनिक पात्रो (Daily Patro)',
+    category: CAT.PATRO,
+    width: 1080, height: 1350, ratio: '4:5', group: 'portrait',
+    bg: { type: 'gradient', color: '#fffdf7', color2: '#fef3c7', angle: 180 },
+    layers: [
+      L({ type: 'shape', name: 'Top Crimson Bar', x: 0, y: 0, w: 1080, h: 184, shapeId: 'rect', fill: '#b91c1c' }),
+      L({ type: 'shape', name: 'Gold Trim', x: 0, y: 184, w: 1080, h: 10, shapeId: 'rect', fill: '#f59e0b' }),
+      L({ type: 'text', name: 'Month Year', x: 80, y: 46, w: 920, h: 48, text: '२०८३ पुष  •  ने.सं. ११४७', fontFamily: 'Anek Devanagari', fontSize: 34, fontWeight: 700, color: '#fef08a', align: 'center' }),
+      L({ type: 'text', name: 'Heading', x: 80, y: 98, w: 920, h: 64, text: 'आजको दैनिक पात्रो', fontFamily: 'Akshar', fontSize: 56, fontWeight: 700, color: '#ffffff', align: 'center' }),
+      L({ type: 'shape', name: 'Date Circle', x: 350, y: 254, w: 380, h: 380, shapeId: 'circle', fill: '#ffffff', stroke: '#b91c1c', strokeWidth: 8 }),
+      L({ type: 'text', name: 'Gate Num', x: 350, y: 318, w: 380, h: 170, text: '११', fontFamily: 'Rozha One', fontSize: 168, fontWeight: 400, color: '#b91c1c', align: 'center' }),
+      L({ type: 'text', name: 'Day Name', x: 350, y: 500, w: 380, h: 52, text: 'शनिबार', fontFamily: 'Anek Devanagari', fontSize: 40, fontWeight: 800, color: '#1e293b', align: 'center' }),
+      L({ type: 'text', name: 'Eng Date', x: 350, y: 552, w: 380, h: 36, text: '26 Dec 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 24, fontWeight: 700, color: '#64748b', align: 'center' }),
+      L({ type: 'shape', name: 'Info Panel', x: 76, y: 690, w: 928, h: 420, shapeId: 'round-rect', fill: '#ffffff', stroke: '#f59e0b', strokeWidth: 3, radius: 22 }),
+      L({ type: 'text', name: 'Tithi Row', x: 120, y: 736, w: 840, h: 54, text: 'तिथि: पौष कृष्ण द्वितीया (बिहान ०९:४२ सम्म)', fontFamily: 'Anek Devanagari', fontSize: 32, fontWeight: 800, color: '#991b1b', align: 'center' }),
+      L({ type: 'shape', name: 'Rule', x: 160, y: 808, w: 760, h: 2, shapeId: 'rect', fill: '#fde68a' }),
+      L({ type: 'text', name: 'Details', x: 130, y: 838, w: 820, h: 220, text: 'नक्षत्र: पुनर्वसु   •   योग: वैधृति   •   करण: गर\nसूर्योदय: बिहान ०६:५४   •   सूर्यास्त: साँझ ०५:१५\nचन्द्र राशि: मिथुन   •   राहुकाल: बिहान ०९:२९–१०:४७', fontFamily: 'Tiro Devanagari Hindi', fontSize: 29, fontWeight: 400, color: '#1e293b', align: 'center', lineHeight: 1.85 }),
+      L({ type: 'shape', name: 'Bottom Pill', x: 200, y: 1170, w: 680, h: 72, shapeId: 'pill', fill: '#b91c1c' }),
+      L({ type: 'text', name: 'Note', x: 220, y: 1184, w: 640, h: 44, text: 'आजको दिन शुभ र मंगलमय रहोस् !', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 700, color: '#fef08a', align: 'center' }),
+      L({ type: 'text', name: 'Brand', x: 100, y: 1278, w: 880, h: 36, text: 'Akshar Patro  •  aksharlabs.studio', fontFamily: 'Plus Jakarta Sans', fontSize: 20, fontWeight: 700, color: '#991b1b', align: 'center' }),
+    ],
+  },
+  {
+    id: 'patro-monthly-highlight',
+    keywords: 'patro monthly calendar festivals push chaitra baishakh nepali',
+    name: 'मासिक प्रमुख चाडपर्व तथा तिथि',
+    category: CAT.PATRO,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    bg: { type: 'gradient', color: '#7f1d1d', color2: '#3f0707', angle: 145 },
+    layers: [
+      L({ type: 'art', name: 'Mandala Subtle', x: 290, y: 290, w: 500, h: 500, artId: 'mandala', fill: '#fbbf24', opacity: 0.1 }),
+      L({ type: 'text', name: 'Kicker', x: 80, y: 74, w: 920, h: 42, text: '२०८३ पुष महिनाका प्रमुख दिनहरू', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 700, color: '#fde68a', align: 'center' }),
+      L({ type: 'text', name: 'Heading', x: 80, y: 120, w: 920, h: 86, text: 'प्रमुख तिथि र पर्वहरू', fontFamily: 'Jaini', fontSize: 78, fontWeight: 400, color: '#ffffff', align: 'center' }),
+      L({ type: 'shape', name: 'Card', x: 90, y: 244, w: 900, h: 680, shapeId: 'round-rect', fill: '#ffffff', radius: 24 }),
+      L({ type: 'text', name: 'List', x: 146, y: 294, w: 788, h: 580, text: '•  पुष ६  —  सफला एकादशी व्रत\n•  पुष ८  —  पौष औँसी / दर्श श्राद्ध\n•  पुष १५  —  तमु ल्होसार (सार्वजनिक बिदा)\n•  पुष २०  —  पुत्रदा एकादशी व्रत\n•  पुष २४  —  पौष पूर्णिमा / स्वस्थानी आरम्भ\n•  पुष २७  —  पृथ्वी जयन्ती तथा राष्ट्रिय एकता दिवस', fontFamily: 'Anek Devanagari', fontSize: 33, fontWeight: 700, color: '#1e293b', align: 'left', lineHeight: 2.05 }),
+      L({ type: 'text', name: 'Footer', x: 100, y: 970, w: 880, h: 40, text: 'Akshar Studio  •  तपाईंको दैनिक नेपाली पात्रो', fontFamily: 'Anek Devanagari', fontSize: 24, fontWeight: 600, color: '#fde68a', align: 'center' }),
+    ],
+  },
+
+  // ═══ 3. धार्मिक, आध्यात्मिक तथा ज्योतिषीय डिजाइन (INCLUDES ALL RASHIFAL!) ═══
+  {
+    id: 'dharmik-dainik-rashifal',
+    keywords: 'rashifal dainik horoscope astrology mesh brish mithun karkat singha kanya',
+    name: 'आजको राशिफल (Daily Rashifal)',
+    category: CAT.DHARMIK,
+    width: 1080, height: 1350, ratio: '4:5', group: 'portrait',
+    bg: { type: 'gradient', color: '#1e1b4b', color2: '#0f172a', angle: 165 },
+    layers: [
+      L({ type: 'art', name: 'Zodiac Mandala', x: 260, y: -120, w: 560, h: 560, artId: 'mandala', fill: '#fbbf24', opacity: 0.16 }),
+      L({ type: 'shape', name: 'Top Pill', x: 310, y: 66, w: 460, h: 52, shapeId: 'pill', fill: '#d97706' }),
+      L({ type: 'text', name: 'Date', x: 310, y: 74, w: 460, h: 36, text: '२०८३ पुष ११, शनिबार', fontFamily: 'Anek Devanagari', fontSize: 26, fontWeight: 800, color: '#ffffff', align: 'center' }),
+      L({ type: 'text', name: 'Main Title', x: 80, y: 138, w: 920, h: 120, text: 'आजको राशिफल', fontFamily: 'Jaini', fontSize: 104, fontWeight: 400, color: '#fde047', align: 'center', shadowBlur: 18, shadowColor: 'rgba(0,0,0,0.6)' }),
+      // 4 Clean Sample Rashi Cards
+      L({ type: 'shape', name: 'Card Mesh', x: 64, y: 290, w: 460, h: 210, shapeId: 'round-rect', fill: '#312e81', stroke: '#f59e0b', strokeWidth: 2, radius: 18 }),
+      L({ type: 'text', name: 'Mesh H', x: 96, y: 314, w: 396, h: 44, text: '♈ मेष (Aries)', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 800, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Mesh B', x: 96, y: 366, w: 396, h: 112, text: 'नयाँ काम सुरु गर्न शुभ दिन छ। व्यापारबाट\nराम्रो लाभ मिल्नेछ। शुभ रङ्ग: रातो', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 500, color: '#f1f5f9', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Card Brish', x: 556, y: 290, w: 460, h: 210, shapeId: 'round-rect', fill: '#312e81', stroke: '#f59e0b', strokeWidth: 2, radius: 18 }),
+      L({ type: 'text', name: 'Brish H', x: 588, y: 314, w: 396, h: 44, text: '♉ वृष (Taurus)', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 800, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Brish B', x: 588, y: 366, w: 396, h: 112, text: 'पारिवारिक सहयोग मिल्नेछ। आर्थिक पक्ष\nबलियो रहनेछ। शुभ रङ्ग: सेतो', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 500, color: '#f1f5f9', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Card Mithun', x: 64, y: 530, w: 460, h: 210, shapeId: 'round-rect', fill: '#312e81', stroke: '#f59e0b', strokeWidth: 2, radius: 18 }),
+      L({ type: 'text', name: 'Mithun H', x: 96, y: 554, w: 396, h: 44, text: '♊ मिथुन (Gemini)', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 800, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Mithun B', x: 96, y: 606, w: 396, h: 112, text: 'रोकिएका काम बन्नेछन्। साथीभाइको साथ र\nसल्लाह उपयोगी रहनेछ। शुभ रङ्ग: हरियो', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 500, color: '#f1f5f9', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Card Karkat', x: 556, y: 530, w: 460, h: 210, shapeId: 'round-rect', fill: '#312e81', stroke: '#f59e0b', strokeWidth: 2, radius: 18 }),
+      L({ type: 'text', name: 'Karkat H', x: 588, y: 554, w: 396, h: 44, text: '♋ कर्कट (Cancer)', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 800, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Karkat B', x: 588, y: 606, w: 396, h: 112, text: 'स्वास्थ्यमा हल्का ध्यान दिनुहोला। यात्राको\nयोग बनेको छ। शुभ रङ्ग: क्रिम', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 500, color: '#f1f5f9', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Card Singha', x: 64, y: 770, w: 460, h: 210, shapeId: 'round-rect', fill: '#312e81', stroke: '#f59e0b', strokeWidth: 2, radius: 18 }),
+      L({ type: 'text', name: 'Singha H', x: 96, y: 794, w: 396, h: 44, text: '♌ सिंह (Leo)', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 800, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Singha B', x: 96, y: 846, w: 396, h: 112, text: 'समाजमा मान–सम्मान बढ्नेछ। रचनात्मक\nकार्यमा सफलता। शुभ रङ्ग: सुनौलो', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 500, color: '#f1f5f9', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Card Kanya', x: 556, y: 770, w: 460, h: 210, shapeId: 'round-rect', fill: '#312e81', stroke: '#f59e0b', strokeWidth: 2, radius: 18 }),
+      L({ type: 'text', name: 'Kanya H', x: 588, y: 794, w: 396, h: 44, text: '♍ कन्या (Virgo)', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 800, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Kanya B', x: 588, y: 846, w: 396, h: 112, text: 'पढाइ र काममा ध्यान केन्द्रित रहनेछ।\nखुशीको खबर मिल्नेछ। शुभ रङ्ग: हल्का निलो', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 500, color: '#f1f5f9', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Next Pill', x: 240, y: 1030, w: 600, h: 66, shapeId: 'pill', fill: '#f59e0b' }),
+      L({ type: 'text', name: 'Next Text', x: 260, y: 1044, w: 560, h: 40, text: 'तुला – मीन अर्को स्लाइडमा →', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 800, color: '#0f172a', align: 'center' }),
+      L({ type: 'text', name: 'Footer', x: 80, y: 1244, w: 920, h: 40, text: 'ज्योतिषीय परामर्श  •  Akshar Studio  •  aksharlabs.studio', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 600, color: '#cbd5e1', align: 'center' }),
+    ],
+  },
+  {
+    id: 'dharmik-12-rashi-wheel',
+    keywords: 'rashifal 12 rashi symbols zodiac wheel masik astrology',
+    name: '१२ राशिका प्रतीक तथा मासिक फल',
+    category: CAT.DHARMIK,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    bg: { type: 'gradient', color: '#3b0764', color2: '#0f051d', angle: 135 },
+    layers: [
+      L({ type: 'art', name: 'Center Mandala', x: 240, y: 240, w: 600, h: 600, artId: 'mandala', fill: '#facc15', opacity: 0.14 }),
+      L({ type: 'text', name: 'Kicker', x: 80, y: 58, w: 920, h: 42, text: 'मासिक ज्योतिष विशेष  •  २०८३', fontFamily: 'Anek Devanagari', fontSize: 26, fontWeight: 700, color: '#fde68a', align: 'center' }),
+      L({ type: 'text', name: 'Title', x: 80, y: 104, w: 920, h: 86, text: '१२ राशिका प्रतीक चिन्ह', fontFamily: 'Jaini', fontSize: 78, fontWeight: 400, color: '#facc15', align: 'center' }),
+      L({ type: 'shape', name: 'Grid Box', x: 74, y: 220, w: 932, h: 690, shapeId: 'round-rect', fill: '#1e1b4b', stroke: '#f59e0b', strokeWidth: 3, radius: 24, opacity: 0.92 }),
+      L({ type: 'text', name: 'Col 1', x: 120, y: 274, w: 280, h: 580, text: '♈  मेष\n\n♉  वृष\n\n♊  मिथुन\n\n♋  कर्कट', fontFamily: 'Anek Devanagari', fontSize: 40, fontWeight: 800, color: '#fde68a', align: 'center', lineHeight: 1.45 }),
+      L({ type: 'text', name: 'Col 2', x: 400, y: 274, w: 280, h: 580, text: '♌  सिंह\n\n♍  कन्या\n\n♎  तुला\n\n♏  वृश्चिक', fontFamily: 'Anek Devanagari', fontSize: 40, fontWeight: 800, color: '#ffffff', align: 'center', lineHeight: 1.45 }),
+      L({ type: 'text', name: 'Col 3', x: 680, y: 274, w: 280, h: 580, text: '♐  धनु\n\n♑  मकर\n\n♒  कुम्भ\n\n♓  मीन', fontFamily: 'Anek Devanagari', fontSize: 40, fontWeight: 800, color: '#fde68a', align: 'center', lineHeight: 1.45 }),
+      L({ type: 'text', name: 'Footer', x: 100, y: 966, w: 880, h: 42, text: 'Akshar ज्योतिष  •  दैनिक / साप्ताहिक / मासिक राशिफल', fontFamily: 'Anek Devanagari', fontSize: 24, fontWeight: 600, color: '#cbd5e1', align: 'center' }),
+    ],
+  },
+  {
+    id: 'dharmik-mantra-shloka',
+    keywords: 'mantra shloka stotra gayatri om namah shivaya dharmik spiritual',
+    name: 'मन्त्र, श्लोक तथा स्तोत्र पोस्टर',
+    category: CAT.DHARMIK,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    previewImg: 'assets/bg-dashain.jpg',
+    bg: { type: 'image', color: '#450a0a', src: 'assets/bg-dashain.jpg', fit: 'cover' },
+    layers: [
+      L({ type: 'overlay', name: 'Deep Veil', x: 0, y: 0, w: 1080, h: 1080, gradient: 'radial-gradient(circle at 50% 50%, rgba(50,8,8,0.45), rgba(25,2,4,0.88))' }),
+      L({ type: 'text', name: 'Om Symbol', x: 340, y: 120, w: 400, h: 150, text: 'ॐ', fontFamily: 'Rozha One', fontSize: 150, fontWeight: 400, color: '#f5d27a', align: 'center' }),
+      L({ type: 'text', name: 'Tag', x: 160, y: 294, w: 760, h: 42, text: '॥ आजको पावन मन्त्र ॥', fontFamily: 'Tiro Devanagari Sanskrit', fontSize: 30, fontWeight: 400, color: '#fde68a', align: 'center' }),
+      L({ type: 'text', name: 'Shloka', x: 110, y: 368, w: 860, h: 270, text: 'ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि\nधियो यो नः प्रचोदयात् ॥', fontFamily: 'Tiro Devanagari Sanskrit', fontSize: 52, fontWeight: 400, color: '#ffffff', align: 'center', lineHeight: 1.48 }),
+      L({ type: 'shape', name: 'Rule', x: 380, y: 690, w: 320, h: 2, shapeId: 'rect', fill: '#e5a93b' }),
+      L({ type: 'text', name: 'Meaning', x: 130, y: 724, w: 820, h: 130, text: 'भावार्थ: परम तेजस्वी सविता देवको हामी ध्यान गर्दछौं,\nउहाँले हाम्रो बुद्धिलाई सत्मार्गमा प्रेरित गरून्।', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 500, color: '#fef3c7', align: 'center', lineHeight: 1.55 }),
+      L({ type: 'text', name: 'Credit', x: 140, y: 928, w: 800, h: 38, text: 'Akshar आध्यात्मिक  •  गायत्री महामन्त्र', fontFamily: 'Anek Devanagari', fontSize: 22, fontWeight: 600, color: '#fca5a5', align: 'center' }),
+    ],
+  },
+  {
+    id: 'dharmik-ekadashi-vrat',
+    keywords: 'ekadashi purnima aunsi vrat puja tithi fast spiritual dharmik',
+    name: 'एकादशी / पूर्णिमा व्रत पोस्टर',
+    category: CAT.DHARMIK,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    previewImg: 'assets/bg-tihar.jpg',
+    bg: { type: 'image', color: '#240f06', src: 'assets/bg-tihar.jpg', fit: 'cover' },
+    layers: [
+      L({ type: 'overlay', name: 'Soft Warm Veil', x: 0, y: 0, w: 1080, h: 1080, gradient: 'linear-gradient(180deg, rgba(24,10,3,0.62) 0%, rgba(24,10,3,0.28) 50%, rgba(16,6,2,0.82) 100%)' }),
+      L({ type: 'text', name: 'Tithi Tag', x: 160, y: 176, w: 760, h: 48, text: 'पौष कृष्ण एकादशी  •  व्रत विधि', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 700, color: '#fde047', align: 'center' }),
+      L({ type: 'text', name: 'Title', x: 80, y: 234, w: 920, h: 140, text: 'सफला एकादशी', fontFamily: 'Jaini', fontSize: 118, fontWeight: 400, color: '#ffffff', align: 'center', shadowBlur: 18, shadowColor: 'rgba(0,0,0,0.8)' }),
+      L({ type: 'text', name: 'Mantra', x: 120, y: 392, w: 840, h: 52, text: '॥ ॐ नमो भगवते वासुदेवाय ॥', fontFamily: 'Tiro Devanagari Sanskrit', fontSize: 36, fontWeight: 400, color: '#fef08a', align: 'center' }),
+      L({ type: 'shape', name: 'Info Strip', x: 120, y: 492, w: 840, h: 210, shapeId: 'round-rect', fill: '#1c0a03', stroke: '#f59e0b', strokeWidth: 2, radius: 18, opacity: 0.8 }),
+      L({ type: 'text', name: 'Vidhi', x: 160, y: 526, w: 760, h: 150, text: '•  प्रातः स्नान गरी भगवान श्रीविष्णुको पूजा अर्चना\n•  पारण समय: भोलि बिहान ०७:१२ देखि ०९:२० भित्र\n•  तुलसी पत्र अर्पण र सात्विक भोजन ग्रहण', fontFamily: 'Anek Devanagari', fontSize: 27, fontWeight: 600, color: '#fef3c7', align: 'left', lineHeight: 1.7 }),
+      L({ type: 'text', name: 'Footer', x: 140, y: 762, w: 800, h: 42, text: 'सबै भक्तजनमा मंगलमय एकादशीको शुभकामना', fontFamily: 'Anek Devanagari', fontSize: 25, fontWeight: 700, color: '#facc15', align: 'center' }),
+    ],
+  },
+  {
+    id: 'dharmik-shubha-sait',
+    keywords: 'shubha sait panchang graha nakshatra jyotish astrology wedding muhurat',
+    name: 'शुभ साइत, पञ्चाङ्ग तथा ग्रह योग',
+    category: CAT.DHARMIK,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    bg: { type: 'gradient', color: '#451a03', color2: '#1c0a02', angle: 160 },
+    layers: [
+      L({ type: 'art', name: 'Mandala', x: 310, y: 310, w: 460, h: 460, artId: 'mandala', fill: '#fbbf24', opacity: 0.14 }),
+      L({ type: 'text', name: 'Eyebrow', x: 80, y: 82, w: 920, h: 42, text: 'ज्योतिष तथा पञ्चाङ्ग विशेष', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 700, color: '#fde68a', align: 'center' }),
+      L({ type: 'text', name: 'Heading', x: 80, y: 128, w: 920, h: 100, text: 'आजको शुभ साइत', fontFamily: 'Rozha One', fontSize: 82, fontWeight: 400, color: '#ffffff', align: 'center' }),
+      L({ type: 'shape', name: 'Panel', x: 90, y: 268, w: 900, h: 616, shapeId: 'round-rect', fill: '#fffbeb', stroke: '#d97706', strokeWidth: 4, radius: 22 }),
+      L({ type: 'text', name: 'Rows', x: 140, y: 320, w: 800, h: 520, text: 'अभिजित मुहूर्त\nबिहान ११:४४ – १२:२५\n\nअमृत काल (शुभ कार्य)\nबिहान ०८:१५ – ०९:४८\n\nविजय मुहूर्त\nदिउँसो ०२:०२ – ०२:४४', fontFamily: 'Anek Devanagari', fontSize: 34, fontWeight: 800, color: '#78350f', align: 'center', lineHeight: 1.48 }),
+      L({ type: 'text', name: 'Footer', x: 100, y: 948, w: 880, h: 40, text: 'ग्रह, नक्षत्र र पञ्चाङ्ग जानकारी  •  Akshar Studio', fontFamily: 'Anek Devanagari', fontSize: 24, fontWeight: 600, color: '#fde68a', align: 'center' }),
+    ],
+  },
+  {
+    id: 'dharmik-deity-poster',
+    keywords: 'deity devideuta god pashupati mahadev shiva durga krishna dharmik poster',
+    name: 'देवीदेवता तथा धार्मिक पोस्टर (Photo)',
+    category: CAT.DHARMIK,
+    width: 1080, height: 1350, ratio: '4:5', group: 'portrait',
+    bg: { type: 'gradient', color: '#7c2d12', color2: '#2c0a03', angle: 180 },
+    layers: [
+      L({ type: 'art', name: 'Halo Mandala', x: 180, y: 110, w: 720, h: 720, artId: 'mandala', fill: '#fbbf24', opacity: 0.25 }),
+      L({ type: 'photo-slot', name: 'Deity Photo', x: 255, y: 186, w: 570, h: 570, maskShape: 'circle', stroke: '#fbbf24', strokeWidth: 10, hint: 'देवीदेवताको तस्वीर राख्नुहोस्' }),
+      L({ type: 'text', name: 'Chant', x: 80, y: 804, w: 920, h: 120, text: 'ॐ नमः शिवाय', fontFamily: 'Jaini', fontSize: 108, fontWeight: 400, color: '#fde047', align: 'center' }),
+      L({ type: 'text', name: 'Sub', x: 120, y: 940, w: 840, h: 124, text: 'सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।\nसर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥', fontFamily: 'Tiro Devanagari Sanskrit', fontSize: 33, fontWeight: 400, color: '#fef3c7', align: 'center', lineHeight: 1.55 }),
+      L({ type: 'text', name: 'Sender', x: 120, y: 1200, w: 840, h: 46, text: '— तपाईंको शुभ दिनको कामना  •  Akshar', fontFamily: 'Anek Devanagari', fontSize: 26, fontWeight: 700, color: '#fbbf24', align: 'center' }),
+    ],
+  },
+
+  // ═══ 4. नेपाली संस्कृति तथा परम्परा ═══
+  {
+    id: 'culture-newari-jatra',
+    keywords: 'culture tradition jatra newari nepal heritage dhaka bhaktapur',
+    name: 'नेपाली संस्कृति, जात्रा र परम्परा',
+    category: CAT.CULTURE,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    previewImg: 'assets/bg-dashain.jpg',
+    bg: { type: 'image', color: '#450a0a', src: 'assets/bg-dashain.jpg', fit: 'cover' },
+    layers: [
+      L({ type: 'overlay', name: 'Scrim', x: 0, y: 0, w: 1080, h: 1080, gradient: 'linear-gradient(180deg, rgba(25,3,5,0.6) 0%, rgba(25,3,5,0.25) 50%, rgba(20,2,4,0.88) 100%)' }),
+      L({ type: 'text', name: 'Tag', x: 80, y: 96, w: 920, h: 40, text: 'हाम्रो पहिचान, हाम्रो गौरव', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 700, color: '#fde047', align: 'center' }),
+      L({ type: 'text', name: 'Title', x: 70, y: 146, w: 940, h: 112, text: 'नेपाली संस्कृति र परम्परा', fontFamily: 'Jaini', fontSize: 92, fontWeight: 400, color: '#ffffff', align: 'center' }),
+      L({ type: 'photo-slot', name: 'Culture Photo', x: 240, y: 290, w: 600, h: 460, radius: 18, stroke: '#f59e0b', strokeWidth: 6, hint: 'जात्रा / सांस्कृतिक फोटो' }),
+      L({ type: 'text', name: 'Body', x: 120, y: 794, w: 840, h: 110, text: 'पुर्खाले सिर्जेको मौलिक कला, भेषभूषा, वाद्यवादन र\nजात्राहरूको संरक्षण गर्नु हामी सबैको साझा दायित्व हो।', fontFamily: 'Tiro Devanagari Hindi', fontSize: 29, fontWeight: 400, color: '#fef3c7', align: 'center', lineHeight: 1.55 }),
+      L({ type: 'text', name: 'Footer', x: 100, y: 964, w: 880, h: 40, text: 'Akshar संस्कृति  •  नेपाल', fontFamily: 'Anek Devanagari', fontSize: 23, fontWeight: 700, color: '#facc15', align: 'center' }),
+    ],
+  },
+
+  // ═══ 7. सामाजिक सञ्जालका पोस्ट ═══
+  {
+    id: 'social-carousel-cover',
+    keywords: 'social media post carousel cover swipe instagram tips nepali',
+    name: 'Social Carousel Cover (Swipe →)',
+    category: CAT.SOCIAL,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    bg: { type: 'gradient', color: '#0f172a', color2: '#1e293b', angle: 135 },
+    layers: [
+      L({ type: 'shape', name: 'Top Tag', x: 84, y: 92, w: 236, h: 50, shapeId: 'pill', fill: '#dc143c' }),
+      L({ type: 'text', name: 'Tag Txt', x: 84, y: 100, w: 236, h: 36, text: 'डिजाइन टिप्स', fontFamily: 'Anek Devanagari', fontSize: 24, fontWeight: 800, color: '#ffffff', align: 'center' }),
+      L({ type: 'text', name: 'Headline', x: 84, y: 210, w: 912, h: 420, text: 'उत्कृष्ठ नेपाली\nपोस्टर बनाउने\n५ सरल नियमहरू', fontFamily: 'Akshar', fontSize: 118, fontWeight: 700, color: '#ffffff', align: 'left', lineHeight: 1.08 }),
+      L({ type: 'shape', name: 'Bar', x: 84, y: 690, w: 180, h: 8, shapeId: 'rect', fill: '#f59e0b' }),
+      L({ type: 'text', name: 'Sub', x: 84, y: 730, w: 860, h: 90, text: 'सही फन्ट, सफा स्पेसिङ र उच्च कन्ट्रास्टले\nतपाईंको पोस्टलाई प्रोफेशनल बनाउँछ।', fontFamily: 'Anek Devanagari', fontSize: 32, fontWeight: 500, color: '#cbd5e1', align: 'left', lineHeight: 1.5 }),
+      L({ type: 'shape', name: 'Swipe Pill', x: 690, y: 920, w: 306, h: 66, shapeId: 'pill', fill: '#f59e0b' }),
+      L({ type: 'text', name: 'Swipe Txt', x: 700, y: 934, w: 286, h: 40, text: 'स्वाइप गर्नुहोस् →', fontFamily: 'Anek Devanagari', fontSize: 27, fontWeight: 800, color: '#0f172a', align: 'center' }),
+      L({ type: 'text', name: 'Handle', x: 84, y: 936, w: 400, h: 38, text: '@aksharlabs.studio', fontFamily: 'Plus Jakarta Sans', fontSize: 24, fontWeight: 700, color: '#94a3b8', align: 'left' }),
+    ],
+  },
+
+  // ═══ 11. शिक्षा तथा जानकारीमूलक डिजाइन ═══
+  {
+    id: 'education-infographic',
+    keywords: 'education informative infographic tips facts study school nepali',
+    name: 'जानकारीमूलक इन्फोग्राफिक कार्ड',
+    category: CAT.EDUCATION,
+    width: 1080, height: 1350, ratio: '4:5', group: 'portrait',
+    bg: { type: 'solid', color: '#f8fafc' },
+    layers: [
+      L({ type: 'shape', name: 'Header Block', x: 0, y: 0, w: 1080, h: 260, shapeId: 'rect', fill: '#0f766e' }),
+      L({ type: 'text', name: 'Kicker', x: 80, y: 58, w: 920, h: 40, text: 'के तपाईंलाई थाहा छ ?  •  शिक्षा विशेष', fontFamily: 'Anek Devanagari', fontSize: 26, fontWeight: 700, color: '#99f6e4', align: 'left' }),
+      L({ type: 'text', name: 'Title', x: 80, y: 108, w: 920, h: 120, text: 'पढाइमा एकाग्रता बढाउने\n३ वैज्ञानिक उपाय', fontFamily: 'Akshar', fontSize: 60, fontWeight: 700, color: '#ffffff', align: 'left', lineHeight: 1.15 }),
+      L({ type: 'shape', name: 'Step 1', x: 72, y: 318, w: 936, h: 240, shapeId: 'round-rect', fill: '#ffffff', stroke: '#cbd5e1', strokeWidth: 2, radius: 20 }),
+      L({ type: 'shape', name: 'N1', x: 108, y: 358, w: 78, h: 78, shapeId: 'circle', fill: '#0f766e' }),
+      L({ type: 'text', name: 'N1T', x: 108, y: 374, w: 78, h: 46, text: '१', fontFamily: 'Akshar', fontSize: 44, fontWeight: 700, color: '#ffffff', align: 'center' }),
+      L({ type: 'text', name: 'S1H', x: 214, y: 358, w: 750, h: 48, text: 'पोमोडोरो विधि (२५/५ नियम)', fontFamily: 'Anek Devanagari', fontSize: 34, fontWeight: 800, color: '#0f172a', align: 'left' }),
+      L({ type: 'text', name: 'S1B', x: 214, y: 418, w: 750, h: 100, text: '२५ मिनेट ध्यान दिएर पढ्नुहोस् अनि ५ मिनेट छोटो\nविश्राम लिनुहोस् — दिमाग ताजा रहन्छ।', fontFamily: 'Anek Devanagari', fontSize: 27, fontWeight: 500, color: '#475569', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Step 2', x: 72, y: 600, w: 936, h: 240, shapeId: 'round-rect', fill: '#ffffff', stroke: '#cbd5e1', strokeWidth: 2, radius: 20 }),
+      L({ type: 'shape', name: 'N2', x: 108, y: 640, w: 78, h: 78, shapeId: 'circle', fill: '#0284c7' }),
+      L({ type: 'text', name: 'N2T', x: 108, y: 656, w: 78, h: 46, text: '२', fontFamily: 'Akshar', fontSize: 44, fontWeight: 700, color: '#ffffff', align: 'center' }),
+      L({ type: 'text', name: 'S2H', x: 214, y: 640, w: 750, h: 48, text: 'मोबाइल नोटिफिकेसन बन्द राख्नुहोस्', fontFamily: 'Anek Devanagari', fontSize: 34, fontWeight: 800, color: '#0f172a', align: 'left' }),
+      L({ type: 'text', name: 'S2B', x: 214, y: 700, w: 750, h: 100, text: 'पढ्ने समयमा फोन अर्को कोठामा राख्नाले स्मरण\nशक्ति ४०% सम्म बढ्ने अध्ययनले देखाउँछ।', fontFamily: 'Anek Devanagari', fontSize: 27, fontWeight: 500, color: '#475569', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'shape', name: 'Step 3', x: 72, y: 882, w: 936, h: 240, shapeId: 'round-rect', fill: '#ffffff', stroke: '#cbd5e1', strokeWidth: 2, radius: 20 }),
+      L({ type: 'shape', name: 'N3', x: 108, y: 922, w: 78, h: 78, shapeId: 'circle', fill: '#d97706' }),
+      L({ type: 'text', name: 'N3T', x: 108, y: 938, w: 78, h: 46, text: '३', fontFamily: 'Akshar', fontSize: 44, fontWeight: 700, color: '#ffffff', align: 'center' }),
+      L({ type: 'text', name: 'S3H', x: 214, y: 922, w: 750, h: 48, text: 'आफ्नै भाषामा नोट लेख्नुहोस्', fontFamily: 'Anek Devanagari', fontSize: 34, fontWeight: 800, color: '#0f172a', align: 'left' }),
+      L({ type: 'text', name: 'S3B', x: 214, y: 982, w: 750, h: 100, text: 'पढेको कुरा आफैंले बुझिने गरी बुँदागत नोट\nबनाउनाले परीक्षामा दोहोर्‍याउन निकै सहज हुन्छ।', fontFamily: 'Anek Devanagari', fontSize: 27, fontWeight: 500, color: '#475569', align: 'left', lineHeight: 1.5 }),
+
+      L({ type: 'text', name: 'Footer', x: 80, y: 1218, w: 920, h: 42, text: 'सेभ गर्नुहोस् & साथीहरूलाई सेयर गर्नुहोस्  •  Akshar शिक्षा', fontFamily: 'Anek Devanagari', fontSize: 24, fontWeight: 700, color: '#0f766e', align: 'center' }),
+    ],
+  },
+
+  // ═══ 12. पर्यटन तथा नेपालको प्राकृतिक सौन्दर्य ═══
+  {
+    id: 'tourism-everest-package',
+    keywords: 'tourism nepal travel tour trek everest pokhara mustang nature package',
+    name: 'नेपाल भ्रमण — Tour & Trek Package',
+    category: CAT.TOURISM,
+    width: 1080, height: 1350, ratio: '4:5', group: 'portrait',
+    previewImg: 'assets/bg-himalaya.jpg',
+    bg: { type: 'image', color: '#0f172a', src: 'assets/bg-himalaya.jpg', fit: 'cover' },
+    layers: [
+      L({ type: 'overlay', name: 'Top Shade', x: 0, y: 0, w: 1080, h: 420, gradient: 'linear-gradient(180deg, rgba(10,16,30,0.72) 0%, rgba(10,16,30,0) 100%)' }),
+      L({ type: 'overlay', name: 'Bot Shade', x: 0, y: 760, w: 1080, h: 590, gradient: 'linear-gradient(180deg, rgba(10,16,30,0) 0%, rgba(10,16,30,0.92) 70%, rgba(8,12,24,0.98) 100%)' }),
+      L({ type: 'text', name: 'Eyebrow', x: 80, y: 76, w: 920, h: 42, text: 'EXPLORE HIMALAYAS  •  नेपाल भ्रमण २०८३', fontFamily: 'Space Grotesk', fontSize: 24, fontWeight: 700, color: '#fde68a', align: 'center', letterSpacing: 3 }),
+      L({ type: 'text', name: 'Hero', x: 60, y: 126, w: 960, h: 170, text: 'स्वर्गको अनुभूति\nनेपाल यात्रा', fontFamily: 'Rozha One', fontSize: 96, fontWeight: 400, color: '#ffffff', align: 'center', lineHeight: 1.06, shadowBlur: 18 }),
+      L({ type: 'shape', name: 'Price Badge', x: 700, y: 920, w: 300, h: 120, shapeId: 'round-rect', fill: '#dc143c', radius: 18 }),
+      L({ type: 'text', name: 'Price Txt', x: 700, y: 938, w: 300, h: 86, text: 'रु. १२,९९९\nप्रति व्यक्ति', fontFamily: 'Anek Devanagari', fontSize: 34, fontWeight: 800, color: '#ffffff', align: 'center', lineHeight: 1.25 }),
+      L({ type: 'text', name: 'Dest', x: 78, y: 916, w: 600, h: 58, text: 'सगरमाथा / अन्नपूर्ण आधारशिविर', fontFamily: 'Anek Devanagari', fontSize: 38, fontWeight: 800, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Inc', x: 78, y: 984, w: 600, h: 100, text: '✓ ५ रात / ६ दिन   ✓ यातायात & होटल\n✓ ब्रेकफास्ट / डिनर   ✓ अनुभवी गाइड', fontFamily: 'Anek Devanagari', fontSize: 26, fontWeight: 600, color: '#e2e8f0', align: 'left', lineHeight: 1.55 }),
+      L({ type: 'shape', name: 'Book Strip', x: 78, y: 1180, w: 924, h: 82, shapeId: 'pill', fill: '#f59e0b' }),
+      L({ type: 'text', name: 'Book Txt', x: 100, y: 1198, w: 880, h: 46, text: 'आजै बुक गर्नुहोस्:  +977 980-0000000   •   aksharlabs.studio', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 800, color: '#0f172a', align: 'center' }),
+    ],
+  },
+
+  // ═══ 13. सांगीतिक तथा सांस्कृतिक कार्यक्रम ═══
+  {
+    id: 'music-live-concert',
+    keywords: 'music concert live event show cultural night ticket nepali band',
+    name: 'लाइभ कन्सर्ट तथा सांस्कृतिक साँझ',
+    category: CAT.MUSIC,
+    width: 1080, height: 1350, ratio: '4:5', group: 'portrait',
+    previewImg: 'assets/bg-sports.jpg',
+    bg: { type: 'image', color: '#090710', src: 'assets/bg-sports.jpg', fit: 'cover' },
+    layers: [
+      L({ type: 'overlay', name: 'Purple Glow', x: 0, y: 0, w: 1080, h: 1350, gradient: 'linear-gradient(180deg, rgba(15,10,30,0.72) 0%, rgba(15,10,30,0.28) 46%, rgba(9,7,16,0.95) 100%)' }),
+      L({ type: 'shape', name: 'Live Badge', x: 380, y: 92, w: 320, h: 52, shapeId: 'pill', fill: '#dc143c' }),
+      L({ type: 'text', name: 'Live Txt', x: 380, y: 100, w: 320, h: 36, text: '●  LIVE IN CONCERT', fontFamily: 'Bebas Neue', fontSize: 30, fontWeight: 400, color: '#ffffff', align: 'center', letterSpacing: 3 }),
+      L({ type: 'text', name: 'Event Title', x: 70, y: 168, w: 940, h: 185, text: 'नेपाली सांगीतिक\nमहा–उत्सव २०८३', fontFamily: 'Akshar', fontSize: 106, fontWeight: 700, color: '#fde047', align: 'center', lineHeight: 1.02, effect: 'elevation' }),
+      L({ type: 'photo-slot', name: 'Artist Photo', x: 315, y: 398, w: 450, h: 450, maskShape: 'circle', stroke: '#f59e0b', strokeWidth: 8, hint: 'गायक / ब्याण्ड फोटो' }),
+      L({ type: 'text', name: 'Artist Name', x: 100, y: 882, w: 880, h: 66, text: 'विशेष प्रस्तुति: तपाईंको मनपर्ने कलाकार', fontFamily: 'Anek Devanagari', fontSize: 36, fontWeight: 800, color: '#ffffff', align: 'center' }),
+      L({ type: 'shape', name: 'Date Card', x: 110, y: 988, w: 860, h: 130, shapeId: 'round-rect', fill: '#1e1b4b', stroke: '#f59e0b', strokeWidth: 2, radius: 18, opacity: 0.92 }),
+      L({ type: 'text', name: 'Date Venue', x: 140, y: 1012, w: 800, h: 86, text: 'शनिबार, माघ १०, २०८३  •  साँझ ५:०० बजे\nस्थान: दशरथ रंगशाला / प्रज्ञा भवन, काठमाडौं', fontFamily: 'Anek Devanagari', fontSize: 29, fontWeight: 700, color: '#fef3c7', align: 'center', lineHeight: 1.5 }),
+      L({ type: 'text', name: 'Ticket', x: 100, y: 1184, w: 880, h: 48, text: 'टिकट: रु. ५०० / १,०००  •  सम्पर्क: ९८०-०००००००', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 800, color: '#facc15', align: 'center' }),
+    ],
+  },
+
+  // ═══ 14. राजनीतिक तथा सामाजिक कार्यक्रम ═══
+  {
+    id: 'social-blood-donation',
+    keywords: 'political social campaign blood donation awareness rally nepal',
+    name: 'रक्तदान जीवनदान — सामाजिक अभियान',
+    category: CAT.POLITICAL,
+    width: 1080, height: 1080, ratio: '1:1', group: 'square',
+    bg: { type: 'gradient', color: '#ffffff', color2: '#fee2e2', angle: 180 },
+    layers: [
+      L({ type: 'shape', name: 'Top Strip', x: 0, y: 0, w: 1080, h: 18, shapeId: 'rect', fill: '#dc2626' }),
+      L({ type: 'shape', name: 'Tag Pill', x: 80, y: 74, w: 300, h: 52, shapeId: 'pill', fill: '#dc2626' }),
+      L({ type: 'text', name: 'Tag Txt', x: 80, y: 84, w: 300, h: 34, text: 'सामाजिक उत्तरदायित्व', fontFamily: 'Anek Devanagari', fontSize: 24, fontWeight: 800, color: '#ffffff', align: 'center' }),
+      L({ type: 'text', name: 'Main Title', x: 80, y: 152, w: 920, h: 180, text: 'रक्तदान जीवनदान\nबृहत् रक्तदान कार्यक्रम', fontFamily: 'Akshar', fontSize: 88, fontWeight: 700, color: '#b91c1c', align: 'left', lineHeight: 1.06 }),
+      L({ type: 'text', name: 'Sub', x: 80, y: 360, w: 920, h: 86, text: '“तपाईंको एक युनिट रगतले कसैको\nअमूल्य जीवन बचाउन सक्छ।”', fontFamily: 'Tiro Devanagari Hindi', fontSize: 34, fontWeight: 400, color: '#1e293b', align: 'left', lineHeight: 1.48 }),
+      L({ type: 'shape', name: 'Details Box', x: 80, y: 500, w: 920, h: 330, shapeId: 'round-rect', fill: '#ffffff', stroke: '#dc2626', strokeWidth: 3, radius: 22 }),
+      L({ type: 'text', name: 'Details', x: 126, y: 548, w: 828, h: 240, text: 'मिति:  २०८३ माघ ४, शनिबार\nसमय:  बिहान ०८:०० देखि दिउँसो ०३:०० बजे सम्म\nस्थान:  सामुदायिक भवन प्राङ्गण, काठमाडौं\nआयोजक:  युवा सामाजिक क्लब, नेपाल', fontFamily: 'Anek Devanagari', fontSize: 32, fontWeight: 700, color: '#0f172a', align: 'left', lineHeight: 1.72 }),
+      L({ type: 'shape', name: 'Footer Bar', x: 0, y: 944, w: 1080, h: 136, shapeId: 'rect', fill: '#b91c1c' }),
+      L({ type: 'text', name: 'Footer', x: 80, y: 988, w: 920, h: 48, text: 'सम्पर्क: ९८०-०००-००००   •   सबैमा सहभागिताको हार्दिक अनुरोध !', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 800, color: '#ffffff', align: 'center' }),
+    ],
+  },
+
+  // ═══ 16. Facebook covers ═══
+  {
+    id: 'fb-cover-brand',
+    keywords: 'facebook cover banner header page profile nepal business',
+    name: 'Facebook Page Cover (Brand)',
+    category: CAT.FACEBOOK,
+    width: 1200, height: 456, ratio: 'FB', group: 'landscape',
+    previewImg: 'assets/bg-himalaya.jpg',
+    bg: { type: 'image', color: '#0f172a', src: 'assets/bg-himalaya.jpg', fit: 'cover' },
+    layers: [
+      L({ type: 'overlay', name: 'Left Fade', x: 0, y: 0, w: 1200, h: 456, gradient: 'linear-gradient(90deg, rgba(10,15,28,0.92) 0%, rgba(10,15,28,0.62) 55%, rgba(10,15,28,0.18) 100%)' }),
+      L({ type: 'shape', name: 'Accent Bar', x: 74, y: 96, w: 10, h: 264, shapeId: 'rect', fill: '#dc143c' }),
+      L({ type: 'text', name: 'Brand', x: 108, y: 96, w: 720, h: 90, text: 'AksharLabs Studio', fontFamily: 'Playfair Display', fontSize: 68, fontWeight: 800, color: '#ffffff', align: 'left' }),
+      L({ type: 'text', name: 'Tagline', x: 108, y: 192, w: 680, h: 48, text: 'अक्षरदेखि अनुभूतिसम्म  •  नेपाली डिजाइन, सरल र उत्कृष्ट', fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 700, color: '#fde047', align: 'left' }),
+      L({ type: 'text', name: 'Contact', x: 108, y: 268, w: 680, h: 40, text: '☎ +977 980-0000000   •   www.aksharlabs.studio', fontFamily: 'Plus Jakarta Sans', fontSize: 22, fontWeight: 600, color: '#e2e8f0', align: 'left' }),
+      L({ type: 'photo-slot', name: 'Logo Slot', x: 904, y: 118, w: 220, h: 220, maskShape: 'circle', stroke: '#fde047', strokeWidth: 5, hint: 'लोगो' }),
+    ],
+  },
+  {
+    id: 'fb-cover-festival',
+    keywords: 'facebook cover dashain tihar festival greeting banner',
+    name: 'Facebook Cover — चाडपर्व विशेष',
+    category: CAT.FACEBOOK,
+    width: 1200, height: 456, ratio: 'FB', group: 'landscape',
+    previewImg: 'assets/photo-dashain-thali.jpg',
+    bg: { type: 'image', color: '#450a0a', src: 'assets/photo-dashain-thali.jpg', fit: 'cover' },
+    layers: [
+      L({ type: 'overlay', name: 'Scrim', x: 0, y: 0, w: 1200, h: 456, gradient: 'linear-gradient(90deg, rgba(35,3,6,0.85) 0%, rgba(35,3,6,0.38) 65%, rgba(25,2,4,0.18) 100%)' }),
+      L({ type: 'text', name: 'Sub', x: 80, y: 88, w: 740, h: 40, text: 'बडादशैं तथा शुभ दीपावली २०८३', fontFamily: 'Anek Devanagari', fontSize: 28, fontWeight: 700, color: '#fde68a', align: 'left' }),
+      L({ type: 'text', name: 'Headline', x: 76, y: 132, w: 780, h: 140, text: 'हार्दिक मंगलमय शुभकामना', fontFamily: 'Jaini', fontSize: 88, fontWeight: 400, color: '#ffffff', align: 'left' }),
+      L({ type: 'text', name: 'Org', x: 80, y: 290, w: 680, h: 42, text: 'तपाईंको नाम / व्यवसायको नाम  •  काठमाडौं, नेपाल', fontFamily: 'Anek Devanagari', fontSize: 26, fontWeight: 600, color: '#fef3c7', align: 'left' }),
+    ],
+  },
+];

@@ -1,0 +1,176 @@
+/* AksharLabs Studio v2 — Design Tokens & Theme System
+ * Default: Crisp bright Canva/aNepali-inspired Light Studio (#FFFFFF chrome + #F6F7F9 surface + #DC143C Crimson Brand)
+ * Optional Dark Studio toggle supported via [data-theme="dark"]
+ */
+
+:root {
+  /* Typography */
+  --font-ui: 'Plus Jakarta Sans', 'Anek Devanagari', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-ne: 'Anek Devanagari', 'Noto Sans Devanagari', 'Mukta', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Studio Surfaces (DEFAULT — airy, modern, creator-first) */
+  --bg-app: #fafafa;
+  --bg-chrome: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-elevated: #f4f5f7;
+  --bg-hover: #eceef2;
+  --bg-active: #e4e7ec;
+  --bg-input: #f7f8fa;
+  --bg-canvas-well: #eceef2;
+
+  /* Hairlines & Borders */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(15, 23, 42, 0.24);
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-inverse: #ffffff;
+
+  /* Brand Accents — Nepali Crimson / Sindoor + Brass Gold */
+  --accent: #dc143c;
+  --accent-hover: #be123c;
+  --accent-soft: rgba(220, 20, 60, 0.09);
+  --accent-border: rgba(220, 20, 60, 0.34);
+  --gold: #b45309;
+  --gold-bright: #d97706;
+  --gold-soft: rgba(217, 119, 6, 0.12);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
+  --guide-color: #e11d48;
+  --guide-center: #d97706;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.11);
+  --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.18);
+  --shadow-artboard: 0 16px 46px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Layout Metrics */
+  --topbar-h: 62px;
+  --sidebar-w: 224px;
+  --rail-w: 60px;
+  --drawer-w: 282px;
+  --inspector-w: 288px;
+  --pages-h: 46px;
+  --mob-nav-h: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 130ms;
+  --t-med: 220ms;
+}
+
+[data-theme="dark"] {
+  --bg-app: #0f1115;
+  --bg-chrome: #161920;
+  --bg-panel: #191d24;
+  --bg-elevated: #222630;
+  --bg-hover: #2a2f3b;
+  --bg-active: #323846;
+  --bg-input: #12141a;
+  --bg-canvas-well: #0b0d10;
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --text-primary: #f4f5f7;
+  --text-secondary: #a8aeb9;
+  --text-muted: #767e8c;
+  --text-inverse: #0f1115;
+
+  --accent: #e11d48;
+  --accent-hover: #f43f5e;
+  --accent-soft: rgba(225, 29, 72, 0.16);
+  --accent-border: rgba(225, 29, 72, 0.45);
+  --gold: #f59e0b;
+  --gold-bright: #fbbf24;
+  --gold-soft: rgba(245, 158, 11, 0.15);
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.58);
+  --shadow-artboard: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 1px;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

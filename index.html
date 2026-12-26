@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Akshar — AksharLabs Studio | Free Nepali Poster &amp; Design App</title>
+  <meta name="theme-color" content="#dc143c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Akshar" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-akshar.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon-akshar.svg" />
+  <meta name="description" content="AksharLabs Studio (अक्षरदेखि अनुभूतिसम्म) — Clean, mobile-ready Nepali graphic design studio with 550+ Nepali design templates, 39+ authentic Devanagari fonts, live Romanized typing, voice typing, Unicode-Preeti converter, local BG remover, QR generator, and watermark-free PNG/JPG/WebP/SVG/PDF export." />
+
+  <!-- 39 Real Authentic Nepali Devanagari Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Akshar:wght@400;500;600;700&family=Alkatra:wght@500;600;700&family=Amita:wght@400;700&family=Anek+Devanagari:wght@400;500;600;700;800&family=Bakbak+One&family=Baloo+2:wght@500;600;700;800&family=Bebas+Neue&family=Eczar:wght@500;600;700;800&family=Gotu&family=Hind:wght@400;500;600;700&family=Inknut+Antiqua:wght@500;600;700;800;900&family=Jaini&family=Jaini+Purva&family=JetBrains+Mono:wght@500;700&family=Kalam:wght@400;700&family=Karma:wght@400;600;700&family=Khand:wght@500;600;700&family=Kurale&family=Laila:wght@500;600;700&family=Martel:wght@400;600;700;800;900&family=Modak&family=Mukta:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Serif+Devanagari:wght@400;600;700;800;900&family=Palanquin+Dark:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Ranga:wght@400;700&family=Rozha+One&family=Sahitya:wght@400;700&family=Sarpanch:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Teko:wght@500;600;700&family=Tillana:wght@500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Vesper+Libre:wght@500;700;900&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/canvas.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Clean White Top Header -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button class="brand" id="btn-brand-home" title="AksharLabs Studio — Home">
+          <img src="assets/icon-akshar.svg" alt="Akshar" class="brand-mark" style="padding:0;background:none;object-fit:cover;" />
+          <span class="brand-text">
+            <span class="brand-name">Akshar</span>
+            <span class="brand-sub">AksharLabs Studio</span>
+          </span>
+        </button>
+
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <button class="nav-link active" data-view="templates" id="tab-templates">Templates</button>
+          <button class="nav-link" data-view="editor" id="tab-editor">Studio</button>
+          <button class="nav-link" data-view="drafts" id="tab-drafts">Drafts <span id="drafts-count-badge" class="mono" style="font-size:11px;opacity:0.65;"></span></button>
+          <button class="nav-link" id="btn-nav-converter">Unicode ↔ Preeti</button>
+        </nav>
+
+        <div class="topbar-divider editor-only hidden desktop-only"></div>
+        <input type="text" id="doc-title-input" class="doc-title-input editor-only hidden" value="दशैंको शुभकामना" aria-label="Design title" />
+        <span class="save-status editor-only hidden" id="save-status"><i class="save-dot"></i> Saved</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="free-chip">Free · No Watermark</span>
+
+        <button class="icon-btn editor-only hidden desktop-only" id="btn-undo" title="Undo (Ctrl+Z)" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+        </button>
+        <button class="icon-btn editor-only hidden desktop-only" id="btn-redo" title="Redo (Ctrl+Y)" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+        </button>
+
+        <button class="btn btn-secondary btn-sm" id="btn-open-converter" title="Unicode ↔ Preeti Converter">Uni↔Preeti</button>
+
+        <button class="icon-btn" id="btn-theme-toggle" title="Switch Light / Dark Studio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <button class="icon-btn desktop-only" id="btn-open-shortcuts" title="Keyboard Shortcuts (Ctrl+/)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="btn-open-export" title="Export PNG / JPG / WebP / SVG / PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+    </header>
+
+    <!-- View 1: Clean Gallery (Desktop Left Sidebar + Pastel Categories + Featured + Explore Grid) -->
+    <div class="gallery-shell" id="view-templates">
+      <aside class="gallery-sidebar" aria-label="Workspace navigation">
+        <button class="sidebar-btn" id="btn-sidebar-new">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          New design
+        </button>
+        <button class="sidebar-btn" id="btn-sidebar-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Search
+        </button>
+        <button class="sidebar-btn active" data-view="templates">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Templates
+        </button>
+        <button class="sidebar-btn" data-view="editor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Active Studio
+        </button>
+        <button class="sidebar-btn" data-view="drafts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          Drafts
+          <span class="count-pill" id="sidebar-drafts-count">0</span>
+        </button>
+
+        <div class="sidebar-promo">
+          <strong>AksharLabs Studio · Free</strong>
+          <p>Zero watermark, zero login, 550+ templates · 39+ Nepali fonts, local BG remover, QR generator, and 4K PNG / JPG / WebP / SVG / PDF export.</p>
+        </div>
+      </aside>
+
+      <main class="gallery-main">
+        <div class="gallery-inner">
+          <!-- Resume last design -->
+          <div class="continue-bar" id="continue-bar">
+            <div class="continue-bar-left">
+              <div class="continue-mini" id="continue-mini"></div>
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="continue-title">Your last design</div>
+                <div style="font-size:11.5px;color:var(--text-muted);" id="continue-sub">Saved locally · Ready to edit</div>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-continue-design">Continue →</button>
+          </div>
+
+          <!-- Browse by Category (Tilted Pastel Stacked Cards!) -->
+          <div class="section-head">
+            <h2>Browse by category</h2>
+            <button class="section-link" id="btn-reset-cat">See all</button>
+          </div>
+          <div class="category-strip" id="category-strip"></div>
+
+          <!-- Search + Size Filter -->
+          <div class="gallery-search-row">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="tpl-search-input" placeholder="Search Dashain, Tihar, Chhath, Bihe, Cricket, Momo, News..." />
+            </div>
+            <select id="tpl-ratio-filter" class="select" style="width:auto;min-width:128px;height:40px;border-radius:12px;">
+              <option value="all">All Sizes</option>
+              <option value="square">Square (1:1)</option>
+              <option value="portrait">Portrait / Story</option>
+              <option value="landscape">Landscape / Banner</option>
+            </select>
+          </div>
+
+          <!-- Featured Natural Aspect-Ratio Horizontal Row -->
+          <div id="featured-section">
+            <div class="section-head">
+              <h2>Featured</h2>
+              <span class="mono" style="font-size:11.5px;color:var(--text-muted);" id="tpl-count-label"></span>
+            </div>
+            <div class="featured-row" id="featured-row"></div>
+          </div>
+
+          <!-- Explore More Designs -->
+          <div class="section-head">
+            <h2 id="explore-heading">Explore more designs</h2>
+          </div>
+          <div class="filter-pills" id="tpl-category-pills"></div>
+          <div class="template-grid" id="template-grid"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- View 2: Drafts -->
+    <div class="gallery-shell hidden" id="view-drafts">
+      <main class="gallery-main" style="padding-top:24px;">
+        <div class="gallery-inner">
+          <div class="section-head" style="flex-wrap:wrap;">
+            <div>
+              <h2>Your Drafts</h2>
+              <p style="margin:2px 0 0;color:var(--text-muted);font-size:12.5px;">Auto-saved privately in your browser</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" id="btn-import-backup">Import JSON</button>
+              <button class="btn btn-secondary btn-sm" id="btn-export-backup">Export Backup</button>
+              <button class="btn btn-primary btn-sm" id="btn-drafts-new">+ New Design</button>
+            </div>
+          </div>
+          <div id="drafts-grid" class="template-grid"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- View 3: Studio Editor (Desktop Rail/Drawer/Inspector + Mobile Full Canvas + Bottom Dock & Sheets) -->
+    <div class="editor-workspace hidden" id="view-editor">
+      <aside class="icon-rail" aria-label="Editor tools">
+        <button class="rail-btn active" data-drawer="layers" title="Layers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Layers</span>
+        </button>
+        <button class="rail-btn" data-drawer="templates" title="Templates">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Templates</span>
+        </button>
+        <button class="rail-btn" data-drawer="text" title="Text">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span>Text</span>
+        </button>
+        <button class="rail-btn" data-drawer="photos" title="Photos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>Photos</span>
+        </button>
+        <button class="rail-btn" data-drawer="assets" title="Blocks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+          <span>Blocks</span>
+        </button>
+        <button class="rail-btn" data-drawer="elements" title="Shapes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5"/><rect x="12" y="12" width="9" height="9" rx="1.5"/></svg>
+          <span>Shapes</span>
+        </button>
+        <button class="rail-btn" data-drawer="themes" title="Themes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/></svg>
+          <span>Themes</span>
+        </button>
+        <button class="rail-btn" data-drawer="tools" title="Tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3m-4 4v3"/></svg>
+          <span>Tools</span>
+        </button>
+        <div class="rail-spacer"></div>
+        <button class="rail-btn" id="btn-toggle-drawer" title="Toggle Panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          <span>Panel</span>
+        </button>
+      </aside>
+
+      <!-- Left Drawer (also acts as Mobile Bottom Sheet!) -->
+      <aside class="side-drawer" id="side-drawer">
+        <div class="drawer-header">
+          <h2 id="drawer-title">Layers</h2>
+          <button class="icon-btn sm" id="btn-close-drawer" title="Close Panel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+
+      <!-- Center Canvas Column -->
+      <section class="canvas-column">
+        <!-- Desktop Floating Pill Toolbar -->
+        <div class="canvas-toolbar">
+          <div class="toolbar-pill">
+            <button class="icon-btn sm active" id="tool-select" title="Select (V)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+            </button>
+            <button class="icon-btn sm" id="tool-pan" title="Pan (H)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v0M14 10V4a2 2 0 0 0-4 0v6m0-4a2 2 0 0 0-4 0v8m-4 0a2 2 0 0 1 4 0v2a8 8 0 0 0 16 0v-6a2 2 0 0 0-4 0"/></svg>
+            </button>
+            <div class="topbar-divider" style="height:18px;"></div>
+            <button class="icon-btn sm" id="btn-zoom-out" title="Zoom Out">−</button>
+            <select id="zoom-select" class="select mono" style="width:66px;padding:2px 4px;font-size:11px;border:none;background:transparent;">
+              <option value="fit">Fit</option>
+              <option value="0.25">25%</option>
+              <option value="0.5">50%</option>
+              <option value="0.75">75%</option>
+              <option value="1">100%</option>
+              <option value="1.5">150%</option>
+              <option value="2">200%</option>
+            </select>
+            <button class="icon-btn sm" id="btn-zoom-in" title="Zoom In">+</button>
+            
+            <div class="topbar-divider" style="height:18px;"></div>
+            <button class="btn btn-ghost btn-sm" id="btn-quick-text">+ Text</button>
+            <button class="btn btn-ghost btn-sm" id="btn-quick-rect">+ Rect</button>
+            <button class="btn btn-ghost btn-sm" id="btn-quick-circle">+ Circle</button>
+            <button class="btn btn-ghost btn-sm" id="btn-quick-image">+ Photo</button>
+            <button class="icon-btn sm" id="btn-toggle-guides" title="Guides (G)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1" stroke-dasharray="3 2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-viewport" id="canvas-viewport">
+          <div class="floating-text-bar hidden" id="floating-text-bar">
+            <button class="btn btn-sm btn-ghost" id="btn-translit-toggle" title="Toggle Romanized Nepali Typing (Alt+L)">
+              <span id="translit-label">EN</span>
+            </button>
+            <button class="voice-btn" id="btn-voice-type" title="Nepali Voice Typing (Alt+M)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <div class="topbar-divider" style="height:18px;"></div>
+            <button class="btn btn-sm btn-ghost" id="btn-float-duplicate" title="Duplicate">Dup</button>
+            <button class="btn btn-sm btn-ghost" id="btn-float-delete" title="Delete" style="color:var(--accent);">Del</button>
+          </div>
+
+          <div class="translit-chip hidden" id="translit-chip">
+            <span style="color:var(--text-muted);">Type Romanized + Space:</span>
+            <strong id="translit-preview">नमस्ते</strong>
+          </div>
+
+          <div class="artboard-stage" id="artboard-stage">
+            <div class="artboard" id="artboard"></div>
+            <div class="selection-overlay hidden" id="selection-overlay"></div>
+          </div>
+        </div>
+
+        <footer class="pages-bar">
+          <div class="pages-list" id="pages-list"></div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <span id="canvas-dim-label" class="mono" style="font-size:11px;color:var(--text-muted);">1080 × 1080</span>
+            <button class="btn btn-secondary btn-sm" id="btn-dup-page">Duplicate</button>
+            <button class="btn btn-primary btn-sm" id="btn-add-page">+ Slide</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Right Inspector (also acts as Mobile Style Bottom Sheet!) -->
+      <aside class="inspector" id="inspector" aria-label="Properties inspector">
+        <div class="drawer-header">
+          <h2 id="inspector-title">Canvas</h2>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="inspector-badge" class="font-tag">1:1</span>
+            <button class="icon-btn sm" id="btn-close-inspector" title="Close Style Panel">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="inspector-body" id="inspector-body"></div>
+      </aside>
+
+      <!-- Mobile Sheet Backdrop -->
+      <div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop"></div>
+
+      <!-- Mobile Two-Tier Editor Bottom Dock (aNepali Snap Style!) -->
+      <div class="mobile-editor-dock" id="mobile-editor-dock">
+        <div class="mob-tool-strip">
+          <button class="mob-tool-btn" data-mob-sheet="text">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            <span>Text</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="inspector">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span>Style</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="photos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>Photos</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="templates">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Templates</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="layers">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Layers</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="assets">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+            <span>Blocks</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="elements">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5"/><rect x="12" y="12" width="9" height="9" rx="1.5"/></svg>
+            <span>Shapes</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="themes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" opacity="0.3"/></svg>
+            <span>Themes</span>
+          </button>
+          <button class="mob-tool-btn" data-mob-sheet="tools">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3z"/></svg>
+            <span>Tools</span>
+          </button>
+        </div>
+        <div class="mob-action-row">
+          <button class="mob-home-btn" id="mob-btn-home" title="Akshar Home" style="padding:0;background:none;overflow:hidden;"><img src="assets/icon-akshar.svg" alt="Akshar" style="width:100%;height:100%;display:block;" /></button>
+          <div class="mob-center-pill">
+            <button class="icon-btn sm" id="mob-btn-fit" title="Reset Zoom">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <button class="icon-btn sm" id="mob-btn-undo" title="Undo">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+            </button>
+            <button class="icon-btn sm" id="mob-btn-redo" title="Redo">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+            </button>
+          </div>
+          <button class="mob-export-fab" id="mob-btn-export" title="Export Design">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Nav (Gallery & Drafts) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button class="mob-nav-btn active" data-view="templates">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="mob-nav-btn" id="mob-nav-search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="mob-nav-btn" data-view="editor">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Studio</span>
+      </button>
+      <button class="mob-nav-btn" data-view="drafts">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span>Drafts</span>
+      </button>
+    </nav>
+    <button class="mobile-fab" id="mob-fab-new" title="Create blank design">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="input-image-upload" accept="image/*" class="hidden" />
+  <input type="file" id="input-image-replace" accept="image/*" class="hidden" />
+  <input type="file" id="input-font-upload" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+  <input type="file" id="input-backup-upload" accept=".json" class="hidden" />
+
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="js/app.js?v=akshar10"></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>

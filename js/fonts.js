@@ -1,0 +1,84 @@
+// AksharLabs Studio — 34+ Authentic Real Nepali Devanagari Fonts + Custom TTF/OTF/WOFF2 Loader
+// Includes exact Unicode display, calligraphic, print, and broadcast fonts used by pro Nepali studios!
+
+export const FONTS = [
+  // Exact Pro Nepali Poster & Calligraphy Unicode Fonts
+  { family: 'Jaini', label: 'Jaini (Festival Display)', script: 'ne', category: 'Calligraphy', weights: [400], sample: 'दशैंको शुभकामना' },
+  { family: 'Jaini Purva', label: 'Jaini Purva', script: 'ne', category: 'Calligraphy', weights: [400], sample: 'शुभ विजयादशमी' },
+  { family: 'Anek Devanagari', label: 'Anek Devanagari', script: 'ne', category: 'Modern', weights: [400, 500, 600, 700, 800], sample: 'नेपालको पहिचान' },
+  { family: 'Akshar', label: 'Akshar (Sports/Bold)', script: 'ne', category: 'Poster', weights: [400, 500, 600, 700], sample: 'म्यान अफ द म्याच' },
+  { family: 'Tiro Devanagari Hindi', label: 'Tiro Devanagari (News)', script: 'ne', category: 'Serif', weights: [400], sample: 'ताजा समाचार बुलेटिन' },
+  { family: 'Tiro Devanagari Sanskrit', label: 'Tiro Sanskrit (Wedding)', script: 'ne', category: 'Serif', weights: [400], sample: '॥ श्री गणेशाय नमः ॥' },
+  { family: 'Amita', label: 'Amita (Brush Callig.)', script: 'ne', category: 'Calligraphy', weights: [400, 700], sample: 'शुभ विवाह निमन्त्रणा' },
+  { family: 'Alkatra', label: 'Alkatra (Bold Poster)', script: 'ne', category: 'Poster', weights: [500, 600, 700], sample: 'शुभ दीपावली!' },
+  { family: 'Ranga', label: 'Ranga (Brush Script)', script: 'ne', category: 'Calligraphy', weights: [400, 700], sample: 'जन्मदिनको शुभकामना' },
+  { family: 'Rozha One', label: 'Rozha One (Royal)', script: 'ne', category: 'Display', weights: [400], sample: 'विजयादशमी शुभकामना' },
+  { family: 'Yatra One', label: 'Yatra One', script: 'ne', category: 'Calligraphy', weights: [400], sample: 'शुभ छठ पर्व' },
+  { family: 'Vesper Libre', label: 'Vesper Libre (Print)', script: 'ne', category: 'Serif', weights: [500, 700, 900], sample: 'हार्दिक श्रद्धाञ्जली' },
+  { family: 'Bakbak One', label: 'Bakbak One (Heavy)', script: 'ne', category: 'Poster', weights: [400], sample: 'ब्रेकिङ न्यूज!' },
+  { family: 'Laila', label: 'Laila (Warm Card)', script: 'ne', category: 'Display', weights: [500, 600, 700], sample: 'हार्दिक बधाई तथा शुभकामना' },
+  { family: 'Kurale', label: 'Kurale (Classic)', script: 'ne', category: 'Serif', weights: [400], sample: 'शुभकामना सन्देश' },
+  { family: 'Palanquin Dark', label: 'Palanquin Dark', script: 'ne', category: 'Poster', weights: [500, 600, 700], sample: 'विशेष चाडपर्व अफर' },
+  { family: 'Rajdhani', label: 'Rajdhani (Tech/Sport)', script: 'ne', category: 'Modern', weights: [500, 600, 700], sample: 'नेपाल प्रिमियर लिग' },
+  { family: 'Kalam', label: 'Kalam (Handwriting)', script: 'ne', category: 'Calligraphy', weights: [400, 700], sample: 'प्रिय साथी, बधाई' },
+  { family: 'Tillana', label: 'Tillana (Wedding)', script: 'ne', category: 'Calligraphy', weights: [500, 600, 700, 800], sample: 'शुभ विवाह' },
+  { family: 'Inknut Antiqua', label: 'Inknut Antiqua', script: 'ne', category: 'Serif', weights: [500, 600, 700, 800, 900], sample: 'प्रशंसा पत्र' },
+  { family: 'Eczar', label: 'Eczar (Editorial)', script: 'ne', category: 'Serif', weights: [500, 600, 700, 800], sample: 'नयाँ वर्ष २०८४' },
+  { family: 'Sarpanch', label: 'Sarpanch (Impact)', script: 'ne', category: 'Poster', weights: [600, 700, 800, 900], sample: 'खेलकुद महासंग्राम' },
+  { family: 'Modak', label: 'Modak (Thick 3D)', script: 'ne', category: 'Poster', weights: [400], sample: 'तातो मोमो अफर!' },
+  { family: 'Baloo 2', label: 'Baloo 2 (Friendly)', script: 'ne', category: 'Rounded', weights: [500, 600, 700, 800], sample: 'हार्दिक शुभकामना' },
+  { family: 'Noto Serif Devanagari', label: 'Noto Serif Dev.', script: 'ne', category: 'Serif', weights: [400, 600, 700, 800, 900], sample: 'सम्माननीय अतिथि' },
+  { family: 'Noto Sans Devanagari', label: 'Noto Sans Dev.', script: 'ne', category: 'Sans', weights: [400, 500, 600, 700, 800, 900], sample: 'अक्षरदेखि अनुभूतिसम्म' },
+  { family: 'Mukta', label: 'Mukta (Clean Body)', script: 'ne', category: 'Sans', weights: [400, 600, 700, 800], sample: 'सरल र स्पष्ट पाठ' },
+  { family: 'Khand', label: 'Khand (Condensed)', script: 'ne', category: 'Poster', weights: [500, 600, 700], sample: '५०% भारी छुट' },
+  { family: 'Teko', label: 'Teko (TV Headline)', script: 'ne', category: 'Poster', weights: [500, 600, 700], sample: 'LIVE अपडेट' },
+  { family: 'Hind', label: 'Hind', script: 'ne', category: 'Sans', weights: [400, 500, 600, 700], sample: 'सम्पर्क ठेगाना' },
+  { family: 'Gotu', label: 'Gotu', script: 'ne', category: 'Display', weights: [400], sample: 'अनमोल विचार' },
+  { family: 'Karma', label: 'Karma', script: 'ne', category: 'Serif', weights: [400, 600, 700], sample: 'हार्दिक समवेदना' },
+  { family: 'Martel', label: 'Martel', script: 'ne', category: 'Serif', weights: [400, 600, 700, 800, 900], sample: 'मधुर सम्झना' },
+  { family: 'Sahitya', label: 'Sahitya', script: 'ne', category: 'Serif', weights: [400, 700], sample: 'नेपाली साहित्य' },
+
+  // English Display, Editorial & Broadcast Fonts
+  { family: 'Bebas Neue', label: 'Bebas Neue', script: 'en', category: 'Poster', weights: [400], sample: 'MAN OF THE MATCH' },
+  { family: 'Playfair Display', label: 'Playfair Display', script: 'en', category: 'Serif', weights: [600, 700, 800], sample: 'Save The Date' },
+  { family: 'Plus Jakarta Sans', label: 'Plus Jakarta Sans', script: 'en', category: 'Sans', weights: [400, 500, 600, 700, 800], sample: 'AksharLabs Studio' },
+  { family: 'Space Grotesk', label: 'Space Grotesk', script: 'en', category: 'Display', weights: [500, 600, 700], sample: 'Nepal Premier League' },
+  { family: 'JetBrains Mono', label: 'JetBrains Mono', script: 'en', category: 'Sans', weights: [500, 700], sample: 'EST. 2083 BS' },
+];
+
+export const customFonts = [];
+
+export function getAllFonts() {
+  return [...customFonts, ...FONTS];
+}
+
+export async function loadCustomFontFile(file) {
+  const cleanName = file.name.replace(/\.(ttf|otf|woff2?|TTF|OTF|WOFF2?)$/, '').replace(/[-_]+/g, ' ').trim();
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+  const face = new FontFace(cleanName, `url(${dataUrl})`);
+  await face.load();
+  document.fonts.add(face);
+
+  const entry = {
+    family: cleanName,
+    label: cleanName + ' (Custom)',
+    script: 'ne',
+    category: 'Custom',
+    weights: [400, 700],
+    sample: 'मेरो कस्टम फन्ट / Preeti / AMS',
+    isCustom: true,
+    dataUrl,
+  };
+  customFonts.unshift(entry);
+  return entry;
+}
+
+export function getFontByFamily(family) {
+  return getAllFonts().find((f) => f.family === family) || FONTS[2];
+}
