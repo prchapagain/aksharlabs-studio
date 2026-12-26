@@ -29,9 +29,9 @@
     <header class="topbar" id="topbar">
       <div class="topbar-left">
         <button class="brand" id="btn-brand-home" title="AksharLabs Studio — Home">
-          <img src="assets/icon-akshar.svg" alt="Akshar" class="brand-mark" style="padding:0;background:none;object-fit:cover;" />
+          <img src="assets/icon-akshar.svg" alt="अक्षर" class="brand-mark" style="padding:0;background:none;object-fit:cover;" />
           <span class="brand-text">
-            <span class="brand-name">Akshar</span>
+            <span class="brand-name">अक्षर</span>
             <span class="brand-sub">AksharLabs Studio</span>
           </span>
         </button>
@@ -108,6 +108,18 @@
 
       <main class="gallery-main">
         <div class="gallery-inner">
+          <!-- Live Nepali Date & Panchang Strip (nepdate-api) -->
+          <div class="live-patro-strip" id="live-patro-strip">
+            <div class="live-patro-left">
+              <span class="live-dot" id="live-patro-dot" title="Live API status"></span>
+              <div class="live-patro-copy">
+                <strong id="live-patro-bs">आजको मिति लोड हुँदैछ...</strong>
+                <span id="live-patro-meta">AD • तिथि • नक्षत्र • सूर्योदय</span>
+              </div>
+            </div>
+            <button class="btn btn-gold btn-sm" id="btn-create-today-patro" title="Create today's live Panchang card">आजको पात्रो कार्ड</button>
+          </div>
+
           <!-- Resume last design -->
           <div class="continue-bar" id="continue-bar">
             <div class="continue-bar-left">
@@ -406,13 +418,14 @@
   <!-- Hidden File Inputs -->
   <input type="file" id="input-image-upload" accept="image/*" class="hidden" />
   <input type="file" id="input-image-replace" accept="image/*" class="hidden" />
+  <input type="file" id="input-texture-upload" accept="image/*" class="hidden" />
   <input type="file" id="input-font-upload" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
   <input type="file" id="input-backup-upload" accept=".json" class="hidden" />
 
   <div id="modal-root"></div>
   <div id="toast-container" class="toast-container"></div>
 
-  <script type="module" src="js/app.js?v=akshar10"></script>
+  <script type="module" src="js/app.js?v=akshar12"></script>
   <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>

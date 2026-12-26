@@ -1,8 +1,8 @@
 // AksharLabs Studio — Main Application Controller
-import { getAllFonts, loadCustomFontFile, getFontByFamily } from './fonts.js';
+import { getAllFonts, loadCustomFontFile, loadSavedCustomFonts, getFontByFamily } from './fonts.js';
 import {
   transliterateWord, transliterateText, unicodeToPreeti, preetiToUnicode,
-  toNepaliDigits, toEnglishDigits, getTodayNepaliDate, createVoiceTyper,
+  toNepaliDigits, toEnglishDigits, getTodayNepaliDate, fetchLiveNepaliDate, createVoiceTyper,
 } from './nepali-engine.js';
 import {
   CANVAS_PRESETS, BUILTIN_BACKDROPS, COLOR_SWATCHES, COLOR_THEMES,
@@ -44,6 +44,14 @@ const TEXT_GRADIENTS = [
   ['Copper', '#fed7aa', '#9a3412', 180],
   ['Chrome', '#ffffff', '#94a3b8', 180],
 ];
+const TEXTURE_PRESETS = [
+  ['Diya Gold', 'assets/bg-tihar.jpg'],
+  ['Festival Red', 'assets/bg-dashain.jpg'],
+  ['Himal Snow', 'assets/bg-himalaya.jpg'],
+  ['Lokta Paper', 'assets/photo-nepali-paper-wedding.jpg'],
+  ['Chhath Sun', 'assets/photo-chhath-sunset.jpg'],
+  ['Bokeh Glow', 'assets/photo-birthday-bokeh.jpg'],
+];
 
 // ─── Utilities ───────────────────────────────────────────────────────
 function toast(msg, kind = 'info') {
@@ -67,7 +75,7 @@ function setSaveStatus(saved = true) {
   const el = $('#save-status');
   if (!el) return;
   el.innerHTML = saved
-    ? '<i class="save-dot"></i> Saved locally'
+    ? '<i class="save-dot"></i> Saved'
     : '<i class="save-dot" style="background:var(--gold);"></i> Saving...';
 }
 
@@ -427,7 +435,17 @@ function getTextEffectCss(l) {
     for (let d = 1; d <= depth; d++) shadows.push(`${(d * 0.9).toFixed(1)}px ${(d * 0.9).toFixed(1)}px 0 ${dCol}`);
   }
 
-  if (l.colorMode === 'gradient' && l.grad1 && l.grad2) {
+  if (l.colorMode === 'texture' && l.textureSrc) {
+    const texScale = Math.max(20, Math.min(300, Number(l.textureScale || 100)));
+    base.backgroundImage = `url("${l.textureSrc}")`;
+    base.backgroundSize = `${texScale}%`;
+    base.backgroundPosition = 'center';
+    base.backgroundRepeat = 'repeat';
+    base.webkitBackgroundClip = 'text';
+    base.backgroundClip = 'text';
+    base.color = 'transparent';
+    if (l.shadowBlur > 0) base.filter = `drop-shadow(0 ${l.shadowY ?? 5}px ${l.shadowBlur}px ${l.shadowColor || 'rgba(0,0,0,0.55)'})`;
+  } else if (l.colorMode === 'gradient' && l.grad1 && l.grad2) {
     base.backgroundImage = `linear-gradient(${l.gradAngle ?? 180}deg, ${l.grad1}, ${l.grad2})`;
     base.webkitBackgroundClip = 'text';
     base.backgroundClip = 'text';
@@ -462,7 +480,7 @@ function getTextEffectCss(l) {
     base.webkitTextStroke = `${l.strokeWidth}px ${l.stroke || '#000000'}`;
     base.paintOrder = 'stroke fill';
   }
-  if (l.shadowBlur > 0 && l.colorMode !== 'gradient' && eff !== 'gold') {
+  if (l.shadowBlur > 0 && l.colorMode !== 'gradient' && l.colorMode !== 'texture' && eff !== 'gold') {
     shadows.push(`${l.shadowX || 0}px ${l.shadowY ?? 5}px ${l.shadowBlur}px ${l.shadowColor || 'rgba(0,0,0,0.58)'}`);
   }
   if (shadows.length) base.textShadow = shadows.join(', ');
@@ -1135,6 +1153,7 @@ function renderTextDrawer(body) {
     <button class="btn btn-secondary btn-full" id="btn-add-sub">+ उप–शीर्षक (Subheading)</button>
     <button class="btn btn-secondary btn-full" id="btn-add-body">+ साधारण टेक्स्ट (Body Text)</button>
     <button class="btn btn-gold btn-full" id="btn-add-bs-date">📅 आजको मिति: ${escapeHtml(bs.formattedNe)}</button>
+    <button class="btn btn-secondary btn-full" id="btn-add-panchang">🕉️ आजको पञ्चाङ्ग (Live API)</button>
     <div style="border-top:1px solid var(--border-subtle);padding-top:10px;">
       <div class="field-label" style="margin-bottom:6px;">Nepali Display Pairings</div>
       <div class="snippet-list">
@@ -1166,6 +1185,26 @@ function renderTextDrawer(body) {
   $('#btn-add-sub', body).onclick = () => addTxt({ name: 'Subheading', text: 'सुख, शान्ति र समृद्धिको कामना', fontFamily: 'Noto Sans Devanagari', fontSize: 42, fontWeight: 700, h: 74 });
   $('#btn-add-body', body).onclick = () => addTxt({ name: 'Body', text: 'डबल क्लिक गरेर नेपाली वा अंग्रेजीमा टाइप गर्नुहोस्।', fontFamily: 'Noto Sans Devanagari', fontSize: 28, fontWeight: 500, h: 60 });
   $('#btn-add-bs-date', body).onclick = () => addTxt({ name: 'BS Date Stamp', text: bs.formattedNe, fontFamily: 'Noto Sans Devanagari', fontSize: 32, fontWeight: 700, color: '#fde68a', h: 56 });
+  $('#btn-add-panchang', body).onclick = async () => {
+    const live = await fetchLiveNepaliDate();
+    addTxt({
+      name: 'Live Panchang',
+      text: live.panchangCardText || live.formattedNe,
+      fontFamily: 'Anek Devanagari',
+      fontSize: 28,
+      fontWeight: 600,
+      lineHeight: 1.45,
+      color: '#fef3c7',
+      w: Math.min(state.doc.width - 120, 760),
+      h: 220,
+      bgEnabled: true,
+      bgColor: 'rgba(17, 24, 39, 0.72)',
+      bgPadX: 24,
+      bgPadY: 16,
+      bgRadius: 16,
+    });
+    toast(live.source === 'live' ? 'Live NepDate पञ्चाङ्ग थपियो!' : 'Local BS मिति थपियो!', 'success');
+  };
   $$('[data-p]', body).forEach((btn) => {
     btn.onclick = () => {
       const p = btn.dataset.p;
@@ -1574,7 +1613,7 @@ function renderTransformInspector(body, l) {
 function renderTextInspector(body, l) {
   const sec = document.createElement('div');
   sec.className = 'insp-section';
-  const isGrad = l.colorMode === 'gradient';
+  const mode = l.colorMode === 'gradient' ? 'gradient' : l.colorMode === 'texture' ? 'texture' : 'solid';
   sec.innerHTML = `
     <div class="insp-title">Typography &amp; Nepali Tools</div>
     <textarea class="textarea" id="t-val" rows="2">${escapeHtml(l.text)}</textarea>
@@ -1610,15 +1649,16 @@ function renderTextInspector(body, l) {
       <label class="input-prefix"><span>LS</span><input type="number" step="0.5" id="t-ls" value="${l.letterSpacing || 0}"/></label>
     </div>
 
-    <div class="insp-title" style="margin-top:4px;">PixelLab Color &amp; Gradient</div>
+    <div class="insp-title" style="margin-top:4px;">PixelLab Fill (Solid / Gradient / Texture)</div>
     <div class="segmented" id="t-cmode">
-      <button data-cm="solid" class="${!isGrad ? 'active' : ''}">Solid</button>
-      <button data-cm="gradient" class="${isGrad ? 'active' : ''}">Gradient</button>
+      <button data-cm="solid" class="${mode === 'solid' ? 'active' : ''}">Solid</button>
+      <button data-cm="gradient" class="${mode === 'gradient' ? 'active' : ''}">Gradient</button>
+      <button data-cm="texture" class="${mode === 'texture' ? 'active' : ''}">Texture</button>
     </div>
-    ${!isGrad ? `
+    ${mode === 'solid' ? `
       <label class="color-control"><input type="color" id="t-col" value="${l.color || '#ffffff'}"/><input type="text" id="t-col-t" value="${l.color || '#ffffff'}"/></label>
       <div class="swatch-grid">${COLOR_SWATCHES.slice(0, 12).map((c) => `<button class="swatch" style="background:${c}" data-tsw="${c}"></button>`).join('')}</div>
-    ` : `
+    ` : mode === 'gradient' ? `
       <div class="row-2">
         <label class="color-control"><input type="color" id="t-g1" value="${l.grad1 || '#fff3b0'}"/><span style="font-size:10.5px;color:var(--text-muted);">C1</span></label>
         <label class="color-control"><input type="color" id="t-g2" value="${l.grad2 || '#b45309'}"/><span style="font-size:10.5px;color:var(--text-muted);">C2</span></label>
@@ -1627,6 +1667,12 @@ function renderTextInspector(body, l) {
       <div class="grad-presets">
         ${TEXT_GRADIENTS.map(([nm, g1, g2, ang], idx) => `<button class="grad-chip" data-gp="${idx}" title="${nm}" style="background:linear-gradient(${ang}deg, ${g1}, ${g2});"></button>`).join('')}
       </div>
+    ` : `
+      <div class="texture-presets">
+        ${TEXTURE_PRESETS.map(([nm, src], idx) => `<button class="texture-chip ${l.textureSrc === src ? 'active' : ''}" data-tp="${idx}" style="background-image:url('${src}');" title="${nm}">${nm}</button>`).join('')}
+      </div>
+      <button class="btn btn-secondary btn-sm btn-full" id="t-tex-upload">Upload Texture / Photo Inside Text</button>
+      <div class="slider-row"><span class="field-label" style="min-width:42px;">Scale</span><input type="range" id="t-tex-scale" min="30" max="260" value="${l.textureScale ?? 100}"/><span class="slider-val">${l.textureScale ?? 100}%</span></div>
     `}
 
     <div class="insp-title" style="margin-top:4px;">3D Depth, Curve &amp; Stroke</div>
@@ -1665,8 +1711,8 @@ function renderTextInspector(body, l) {
   $('#t-to-ne', sec).onclick = () => { l.text = transliterateText(l.text || ''); $('#t-val', sec).value = l.text; commitChange(); renderArtboard(); toast('Transliterated to Nepali!', 'success'); };
   $('#t-digits', sec).onclick = () => { l.text = /[०-९]/.test(l.text) ? toEnglishDigits(l.text) : toNepaliDigits(l.text); $('#t-val', sec).value = l.text; commitChange(); renderArtboard(); };
   $('#t-copy-style', sec).onclick = () => {
-    const { fontFamily, fontSize, fontWeight, italic, underline, color, colorMode, grad1, grad2, gradAngle, depth3d, depthColor, stroke, strokeWidth, shadowBlur, shadowColor, effect, bgEnabled, bgColor, bgPadX, bgPadY, bgRadius } = l;
-    copiedTextStyle = { fontFamily, fontSize, fontWeight, italic, underline, color, colorMode, grad1, grad2, gradAngle, depth3d, depthColor, stroke, strokeWidth, shadowBlur, shadowColor, effect, bgEnabled, bgColor, bgPadX, bgPadY, bgRadius };
+    const { fontFamily, fontSize, fontWeight, italic, underline, color, colorMode, grad1, grad2, gradAngle, textureSrc, textureScale, depth3d, depthColor, stroke, strokeWidth, shadowBlur, shadowColor, effect, bgEnabled, bgColor, bgPadX, bgPadY, bgRadius } = l;
+    copiedTextStyle = { fontFamily, fontSize, fontWeight, italic, underline, color, colorMode, grad1, grad2, gradAngle, textureSrc, textureScale, depth3d, depthColor, stroke, strokeWidth, shadowBlur, shadowColor, effect, bgEnabled, bgColor, bgPadX, bgPadY, bgRadius };
     renderInspector();
     toast('Style copied! Select another text & Paste.', 'success');
   };
@@ -1688,6 +1734,7 @@ function renderTextInspector(body, l) {
     b.onclick = () => {
       l.colorMode = b.dataset.cm;
       if (l.colorMode === 'gradient' && !l.grad1) { l.grad1 = '#fff3b0'; l.grad2 = '#b45309'; l.gradAngle = 180; }
+      if (l.colorMode === 'texture' && !l.textureSrc) { l.textureSrc = TEXTURE_PRESETS[0][1]; l.textureScale = 100; }
       commitChange(); renderArtboard(); renderInspector();
     };
   });
@@ -1708,6 +1755,22 @@ function renderTextInspector(body, l) {
         commitChange(); renderArtboard(); renderInspector();
       };
     });
+  }
+  $$('[data-tp]', sec).forEach((b) => {
+    b.onclick = () => {
+      const [, src] = TEXTURE_PRESETS[Number(b.dataset.tp)];
+      l.textureSrc = src; l.colorMode = 'texture'; if (!l.textureScale) l.textureScale = 100;
+      if (!l.shadowBlur) { l.shadowBlur = 10; l.shadowColor = 'rgba(0,0,0,0.6)'; }
+      if (!l.strokeWidth) { l.strokeWidth = 1.5; l.stroke = 'rgba(255,235,180,0.75)'; }
+      commitChange(); renderArtboard(); renderInspector();
+    };
+  });
+  if ($('#t-tex-upload', sec)) {
+    $('#t-tex-upload', sec).onclick = () => $('#input-texture-upload').click();
+  }
+  if ($('#t-tex-scale', sec)) {
+    $('#t-tex-scale', sec).oninput = (e) => { l.textureScale = Number(e.target.value); e.target.nextElementSibling.textContent = e.target.value + '%'; renderArtboard(); };
+    $('#t-tex-scale', sec).onchange = () => commitChange();
   }
 
   $('#t-3d', sec).oninput = (e) => { l.depth3d = Number(e.target.value); e.target.nextElementSibling.textContent = e.target.value; renderArtboard(); };
@@ -2475,6 +2538,37 @@ function bindEvents() {
     }
   }, { passive: false });
 
+  // Mobile 2-finger pinch-to-zoom & pan on canvas viewport
+  let pinchState = null;
+  vp.addEventListener('touchstart', (ev) => {
+    if (ev.touches.length === 2) {
+      const [a, b] = ev.touches;
+      pinchState = {
+        dist: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY),
+        mx: (a.clientX + b.clientX) / 2,
+        my: (a.clientY + b.clientY) / 2,
+        zoom: state.computedScale || 1,
+        panX: state.panX || 0,
+        panY: state.panY || 0,
+      };
+    }
+  }, { passive: true });
+  vp.addEventListener('touchmove', (ev) => {
+    if (ev.touches.length === 2 && pinchState) {
+      ev.preventDefault();
+      const [a, b] = ev.touches;
+      const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+      const mx = (a.clientX + b.clientX) / 2;
+      const my = (a.clientY + b.clientY) / 2;
+      const ratio = dist / Math.max(10, pinchState.dist);
+      state.zoom = Math.min(3, Math.max(0.18, +(pinchState.zoom * ratio).toFixed(3)));
+      state.panX = pinchState.panX + (mx - pinchState.mx);
+      state.panY = pinchState.panY + (my - pinchState.my);
+      applyViewportTransform();
+    }
+  }, { passive: false });
+  vp.addEventListener('touchend', () => { pinchState = null; }, { passive: true });
+
   // File Inputs
   $('#input-image-upload').onchange = (e) => {
     const file = e.target.files?.[0];
@@ -2507,6 +2601,26 @@ function bindEvents() {
       const target = getActivePage().layers.find((x) => x.id === replaceTargetId);
       if (target) { target.src = reader.result; commitChange(); renderEditorAll(); toast('Photo placed inside frame!', 'success'); }
       replaceTargetId = null;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  $('#input-texture-upload').onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const sel = getPrimarySelected();
+      if (sel && sel.type === 'text') {
+        sel.colorMode = 'texture';
+        sel.textureSrc = reader.result;
+        sel.textureScale = sel.textureScale || 100;
+        commitChange();
+        renderArtboard();
+        renderInspector();
+        toast('Texture applied inside text!', 'success');
+      }
     };
     reader.readAsDataURL(file);
     e.target.value = '';
@@ -2607,8 +2721,92 @@ function bindEvents() {
   });
 }
 
+// ─── Live NepDate Strip & One-Click Panchang Card ────────────────────
+function updateLivePatroStrip(info = getTodayNepaliDate()) {
+  const bsEl = $('#live-patro-bs');
+  const metaEl = $('#live-patro-meta');
+  const dotEl = $('#live-patro-dot');
+  if (bsEl) bsEl.textContent = `📅 ${info.formattedNe}`;
+  if (metaEl) {
+    const parts = [info.formattedEn];
+    if (info.panchanga?.tithiFull) parts.push(`तिथि: ${info.panchanga.tithiFull}`);
+    if (info.panchanga?.nakshatra) parts.push(`नक्षत्र: ${info.panchanga.nakshatra}`);
+    if (info.timings?.sunrise) parts.push(`🌅 ${info.timings.sunrise}`);
+    metaEl.textContent = parts.join(' • ');
+  }
+  if (dotEl) dotEl.classList.toggle('is-live', info.source === 'live');
+}
+
+function openLivePatroCard(info = getTodayNepaliDate()) {
+  const p = info.panchanga || {};
+  const t = info.timings || {};
+  const doc = {
+    id: 'doc_patro_' + Date.now(),
+    title: `आजको पात्रो — ${info.compactNe || info.formattedNe}`,
+    width: 1080,
+    height: 1080,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    pages: [{
+      id: 'page_' + Date.now(),
+      name: 'Slide 1',
+      bg: { type: 'image', src: 'assets/bg-dashain.jpg', color: '#3b0712' },
+      layers: [
+        makeLayer({ type: 'overlay', name: 'Scrim', x: 0, y: 0, w: 1080, h: 1080, gradient: 'linear-gradient(180deg, rgba(24,4,10,0.68) 0%, rgba(45,8,16,0.52) 45%, rgba(16,4,8,0.88) 100%)', locked: true }),
+        makeLayer({ type: 'shape', shapeId: 'round-rect', name: 'Gold Border', x: 36, y: 36, w: 1008, h: 1008, fill: 'transparent', stroke: '#f5d27a', strokeWidth: 4, radius: 28 }),
+        makeLayer({ type: 'text', name: 'Label', text: '॥ आजको दैनिक पञ्चाङ्ग तथा तिथि ॥', x: 90, y: 92, w: 900, h: 58, fontFamily: 'Tiro Devanagari Sanskrit', fontSize: 34, fontWeight: 400, color: '#fde68a', align: 'center' }),
+        makeLayer({ type: 'text', name: 'BS Day', text: toNepaliDigits(info.bsDay), x: 140, y: 170, w: 800, h: 195, fontFamily: 'Rozha One', fontSize: 180, fontWeight: 400, colorMode: 'gradient', grad1: '#fff7c2', grad2: '#d97706', gradAngle: 180, depth3d: 8, depthColor: '#3b0712', align: 'center' }),
+        makeLayer({ type: 'text', name: 'BS Month Year', text: `${info.bsMonth} ${toNepaliDigits(info.bsYear)}`, x: 120, y: 378, w: 840, h: 92, fontFamily: 'Anek Devanagari', fontSize: 66, fontWeight: 800, color: '#ffffff', align: 'center' }),
+        makeLayer({ type: 'text', name: 'Weekday AD', text: `${info.weekdayNe}  •  ${info.formattedEn}`, x: 120, y: 478, w: 840, h: 58, fontFamily: 'Mukta', fontSize: 34, fontWeight: 700, color: '#fde68a', align: 'center', bgEnabled: true, bgColor: '#dc143c', bgPadX: 28, bgPadY: 8, bgRadius: 999 }),
+        makeLayer({ type: 'shape', shapeId: 'round-rect', name: 'Panchang Card', x: 108, y: 572, w: 864, h: 270, fill: 'rgba(17, 7, 12, 0.72)', stroke: 'rgba(245, 210, 122, 0.55)', strokeWidth: 2, radius: 22 }),
+        makeLayer({
+          type: 'text',
+          name: 'Panchang Details',
+          text: [
+            p.tithiFull ? `तिथि: ${p.tithiFull}` : 'शुभ दिनको हार्दिक मङ्गलमय कामना',
+            [p.nakshatra ? `नक्षत्र: ${p.nakshatra}` : '', p.yoga ? `योग: ${p.yoga}` : ''].filter(Boolean).join('   |   '),
+            [p.karana ? `करण: ${p.karana}` : '', p.moonRashi ? `चन्द्र राशि: ${p.moonRashi}` : ''].filter(Boolean).join('   |   '),
+            [t.sunrise ? `सूर्योदय: ${t.sunrise}` : '', t.sunset ? `सूर्यास्त: ${t.sunset}` : ''].filter(Boolean).join('   |   '),
+          ].filter(Boolean).join('\n'),
+          x: 136, y: 604, w: 808, h: 210, fontFamily: 'Anek Devanagari', fontSize: 30, fontWeight: 600, lineHeight: 1.55, color: '#fef3c7', align: 'center',
+        }),
+        makeLayer({ type: 'text', name: 'Nepal Sambat', text: info.nepalSambat || 'नेपाल संवत्', x: 120, y: 882, w: 840, h: 48, fontFamily: 'Mukta', fontSize: 28, fontWeight: 600, color: '#f5d27a', align: 'center' }),
+        makeLayer({ type: 'text', name: 'Brand', text: 'अक्षर • AksharLabs Studio', x: 120, y: 940, w: 840, h: 40, fontFamily: 'Plus Jakarta Sans', fontSize: 22, fontWeight: 700, color: 'rgba(255,255,255,0.82)', align: 'center' }),
+      ],
+    }],
+  };
+  state.doc = doc;
+  state.pageIndex = 0;
+  state.selectedIds = [];
+  state.editingTextId = null;
+  state.history = [JSON.stringify(doc)];
+  state.historyIndex = 0;
+  saveCurrentDraft();
+  updateDraftsBadge();
+  switchView('editor');
+  toast(info.source === 'live' ? 'Live NepDate पात्रो कार्ड तयार!' : 'आजको पात्रो कार्ड तयार!', 'success');
+}
+
 // ─── Boot ────────────────────────────────────────────────────────────
 loadActiveOrDefault();
 bindEvents();
 updateDraftsBadge();
 renderGallery();
+updateLivePatroStrip();
+
+const btnTodayPatro = $('#btn-create-today-patro');
+if (btnTodayPatro) {
+  btnTodayPatro.onclick = async () => {
+    const live = await fetchLiveNepaliDate();
+    updateLivePatroStrip(live);
+    openLivePatroCard(live);
+  };
+}
+
+// Hydrate IndexedDB custom fonts & live NepDate API in background
+loadSavedCustomFonts().then((count) => {
+  if (count > 0 && state.view === 'editor') renderArtboard();
+});
+fetchLiveNepaliDate().then((live) => {
+  updateLivePatroStrip(live);
+});

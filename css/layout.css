@@ -61,15 +61,20 @@
   text-align: left;
 }
 .brand-name {
+  font-family: 'Anek Devanagari', 'Rozha One', 'Noto Sans Devanagari', sans-serif;
   font-weight: 800;
-  font-size: 15.5px;
-  letter-spacing: -0.025em;
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: 0;
   color: var(--text-primary);
 }
 .brand-sub {
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--accent);
+  margin-top: 1px;
 }
 
 .topbar-nav {
@@ -144,6 +149,11 @@
   padding: 4px 10px;
   border-radius: var(--radius-full);
   white-space: nowrap;
+}
+@media (max-width: 1380px) {
+  body.view-editor .free-chip {
+    display: none;
+  }
 }
 
 /* ─── Gallery Shell (aNepali Snap / Canva Clean Architecture) ─────── */
@@ -234,6 +244,105 @@
 .gallery-inner {
   max-width: 1180px;
   margin: 0 auto;
+}
+
+/* Live NepDate & Panchang Strip */
+.live-patro-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, #fff7ed 0%, #fff1f2 55%, #fef3c7 100%);
+  border: 1px solid rgba(220, 20, 60, 0.16);
+  box-shadow: var(--shadow-sm);
+}
+[data-theme="dark"] .live-patro-strip {
+  background: linear-gradient(120deg, rgba(220, 20, 60, 0.14) 0%, rgba(180, 83, 9, 0.14) 100%);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+.live-patro-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+  flex-shrink: 0;
+}
+.live-dot.is-live {
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+}
+.live-patro-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.live-patro-copy strong {
+  font-family: var(--font-ne);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live-patro-copy span {
+  font-family: var(--font-ne);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.texture-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.texture-chip {
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-default);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 2px 4px;
+  transition: transform var(--t-fast), border-color var(--t-fast);
+}
+.texture-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+.texture-chip.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+@media (max-width: 640px) {
+  .live-patro-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .live-patro-copy strong,
+  .live-patro-copy span {
+    white-space: normal;
+  }
 }
 
 /* Resume last design bar */

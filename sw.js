@@ -1,5 +1,5 @@
 // AksharLabs Studio — Lightweight App Shell Cache Service Worker
-const CACHE = 'akshar-studio-v3';
+const CACHE = 'akshar-studio-v4';
 const SHELL = ['./', './index.html', './manifest.json', './assets/icon-akshar.svg', './css/tokens.css', './css/layout.css', './css/components.css', './css/canvas.css'];
 
 self.addEventListener('install', (e) => {

@@ -348,11 +348,92 @@ export function preetiToUnicode(text) {
   return out.replace(/\u093F((?:[\u0915-\u0939]\u094D)*[\u0915-\u0939])/g, '$1\u093F');
 }
 
-// ─── Nepali BS Date Approximator & Formatter ─────────────────────────
+// ─── Nepali BS Date Approximator & Live NepDate API ─────────────────
 const BS_MONTHS_NE = ['बैशाख', 'जेठ', 'असार', 'साउन', 'भदौ', 'असोज', 'कार्तिक', 'मंसिर', 'पुष', 'माघ', 'फागुन', 'चैत'];
 const BS_DAYS_NE = ['आइतबार', 'सोमबार', 'मंगलबार', 'बुधबार', 'बिहीबार', 'शुक्रबार', 'शनिबार'];
+const NEPDATE_API_URL = 'https://nepdate-api.khumnath.com.np/api/ai/today';
+const NEPDATE_CACHE_KEY = 'akshar_nepdate_live_v1';
 
-export function getTodayNepaliDate() {
+let liveNepDateCache = null;
+
+function todayIsoKey() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function normalizeNepDateApi(data) {
+  const bs = data?.bikramSambat || {};
+  const p = data?.panchanga || {};
+  const r = data?.rashi || {};
+  const t = data?.timings || {};
+  const ns = data?.nepalSambat || {};
+  const bsYear = Number(bs.year) || 2083;
+  const bsMonthIdx = Number(bs.month) || 1;
+  const bsMonth = bs.monthName || BS_MONTHS_NE[(bsMonthIdx - 1) % 12] || 'बैशाख';
+  const bsDay = Number(bs.day) || 1;
+  const weekdayNe = data?.dayOfWeek || BS_DAYS_NE[new Date().getDay()];
+  const adDate = data?.adDate || todayIsoKey();
+  const tithiFull = [p.paksha, p.tithi].filter(Boolean).join(' ').trim();
+  const events = Array.isArray(data?.events) ? data.events : [];
+  const nepalSambatStr = ns.year
+    ? `नेपाल संवत् ${toNepaliDigits(ns.year)}${ns.lunarMonth ? ' ' + ns.lunarMonth : ''}`
+    : '';
+  const adDisplay = (() => {
+    const dt = new Date(adDate + 'T00:00:00');
+    return isNaN(dt.getTime())
+      ? adDate
+      : dt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  })();
+
+  return {
+    source: 'live',
+    adDate,
+    formattedEn: adDisplay,
+    bsYear,
+    bsMonthIdx,
+    bsMonth,
+    bsDay,
+    weekdayNe,
+    formattedNe: `${toNepaliDigits(bsYear)} ${bsMonth} ${toNepaliDigits(bsDay)}, ${weekdayNe}`,
+    compactNe: `${toNepaliDigits(bsDay)} ${bsMonth} ${toNepaliDigits(bsYear)}`,
+    shortNe: `${toNepaliDigits(bsYear)}/${toNepaliDigits(bsMonthIdx)}/${toNepaliDigits(bsDay)}`,
+    panchanga: {
+      tithi: p.tithi || '',
+      paksha: p.paksha || '',
+      tithiFull,
+      nakshatra: p.nakshatra || '',
+      pada: p.pada || '',
+      yoga: p.yoga || '',
+      karana: p.karana || '',
+      moonRashi: p.moonRashi || r.moonRashi || '',
+      sunRashi: p.sunRashi || r.sunRashi || '',
+    },
+    timings: {
+      sunrise: t.sunrise || '',
+      sunset: t.sunset || '',
+    },
+    nepalSambat: nepalSambatStr,
+    events,
+    panchangLine: [
+      tithiFull ? `तिथि: ${tithiFull}` : '',
+      p.nakshatra ? `नक्षत्र: ${p.nakshatra}` : '',
+      p.yoga ? `योग: ${p.yoga}` : '',
+      (p.moonRashi || r.moonRashi) ? `चन्द्र राशि: ${p.moonRashi || r.moonRashi}` : '',
+    ].filter(Boolean).join(' • '),
+    panchangCardText: [
+      `📅 ${toNepaliDigits(bsYear)} ${bsMonth} ${toNepaliDigits(bsDay)}, ${weekdayNe} (${adDisplay})`,
+      tithiFull ? `तिथि: ${tithiFull}` : '',
+      [p.nakshatra ? `नक्षत्र: ${p.nakshatra}` : '', p.yoga ? `योग: ${p.yoga}` : ''].filter(Boolean).join('  |  '),
+      [t.sunrise ? `सूर्योदय: ${t.sunrise}` : '', t.sunset ? `सूर्यास्त: ${t.sunset}` : ''].filter(Boolean).join('  |  '),
+      nepalSambatStr,
+    ].filter(Boolean).join('\n'),
+  };
+}
+
+function getLocalFallbackNepaliDate() {
   // Accurate epoch anchor: 2026-04-14 AD = 2083-01-01 BS (Baisakh 1, 2083)
   const monthDays2083 = [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30];
   const anchor = new Date(Date.UTC(2026, 3, 14));
@@ -382,15 +463,67 @@ export function getTodayNepaliDate() {
   }
 
   const weekdayNe = BS_DAYS_NE[now.getDay()];
+  const adDisplay = now.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   return {
+    source: 'local',
+    adDate: todayIsoKey(),
+    formattedEn: adDisplay,
     bsYear,
+    bsMonthIdx: mIdx + 1,
     bsMonth: BS_MONTHS_NE[mIdx],
     bsDay: day,
     weekdayNe,
     formattedNe: `${toNepaliDigits(bsYear)} ${BS_MONTHS_NE[mIdx]} ${toNepaliDigits(day)}, ${weekdayNe}`,
+    compactNe: `${toNepaliDigits(day)} ${BS_MONTHS_NE[mIdx]} ${toNepaliDigits(bsYear)}`,
     shortNe: `${toNepaliDigits(bsYear)}/${toNepaliDigits(mIdx + 1)}/${toNepaliDigits(day)}`,
-    formattedEn: now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+    panchanga: { tithi: '', paksha: '', tithiFull: '', nakshatra: '', pada: '', yoga: '', karana: '', moonRashi: '', sunRashi: '' },
+    timings: { sunrise: '', sunset: '' },
+    nepalSambat: '',
+    events: [],
+    panchangLine: '',
+    panchangCardText: `📅 ${toNepaliDigits(bsYear)} ${BS_MONTHS_NE[mIdx]} ${toNepaliDigits(day)}, ${weekdayNe} (${adDisplay})`,
   };
+}
+
+export function getCachedNepaliDate() {
+  if (liveNepDateCache && liveNepDateCache.adDate === todayIsoKey()) return liveNepDateCache;
+  try {
+    const raw = localStorage.getItem(NEPDATE_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.adDate === todayIsoKey()) {
+        liveNepDateCache = parsed;
+        return parsed;
+      }
+    }
+  } catch { /* ignore storage errors */ }
+  return null;
+}
+
+export function getTodayNepaliDate() {
+  return getCachedNepaliDate() || getLocalFallbackNepaliDate();
+}
+
+export async function fetchLiveNepaliDate({ force = false } = {}) {
+  if (!force) {
+    const cached = getCachedNepaliDate();
+    if (cached && cached.source === 'live') return cached;
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6500);
+  try {
+    const res = await fetch(NEPDATE_API_URL, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const normalized = normalizeNepDateApi(data);
+    liveNepDateCache = normalized;
+    try { localStorage.setItem(NEPDATE_CACHE_KEY, JSON.stringify(normalized)); } catch { /* ignore */ }
+    return normalized;
+  } catch {
+    return getTodayNepaliDate();
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // ─── Web Speech Nepali Voice Typing ──────────────────────────────────

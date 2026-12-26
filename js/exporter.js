@@ -124,7 +124,7 @@ function wrapTextLines(ctx, text, maxWidth) {
   return lines;
 }
 
-function drawTextLayer(ctx, l) {
+function drawTextLayer(ctx, l, texImg = null) {
   const fontSize = l.fontSize || 40;
   const weight = l.fontWeight || 700;
   const style = l.italic ? 'italic ' : '';
@@ -197,7 +197,19 @@ function drawTextLayer(ctx, l) {
     ctx.restore();
   }
 
+  let cachedPattern = null;
+  if (l.colorMode === 'texture' && texImg) {
+    const pat = ctx.createPattern(texImg, 'repeat');
+    if (pat && pat.setTransform && typeof DOMMatrix !== 'undefined') {
+      const s = Math.max(0.2, Math.min(3, (l.textureScale || 100) / 100));
+      const baseScale = Math.max(l.w / Math.max(1, texImg.width), fontSize / Math.max(1, texImg.height)) * s;
+      pat.setTransform(new DOMMatrix().translate(-l.w / 2, -totalH / 2).scale(baseScale, baseScale));
+    }
+    cachedPattern = pat;
+  }
+
   const resolveFill = (y) => {
+    if (cachedPattern) return cachedPattern;
     if (l.colorMode === 'gradient' && l.grad1 && l.grad2) {
       const ang = ((l.gradAngle ?? 90) - 90) * (Math.PI / 180);
       const len = fontSize * 0.7;
@@ -379,7 +391,11 @@ export async function renderPageToCanvas(doc, page, scale = 1, { transparent = f
       ctx.fillText(l.hint || 'फोटो यहाँ राख्नुहोस्', 0, 0);
       ctx.restore();
     } else if (l.type === 'text') {
-      drawTextLayer(ctx, l);
+      let texImg = null;
+      if (l.colorMode === 'texture' && l.textureSrc) {
+        try { texImg = await loadImage(l.textureSrc); } catch { texImg = null; }
+      }
+      drawTextLayer(ctx, l, texImg);
     } else if ((l.type === 'image' || l.type === 'photo-slot') && l.src) {
       try {
         const img = await loadImage(l.src);

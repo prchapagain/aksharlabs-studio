@@ -48,6 +48,75 @@ export const FONTS = [
 
 export const customFonts = [];
 
+const FONT_DB_NAME = 'akshar_custom_fonts_db';
+const FONT_STORE_NAME = 'fonts';
+
+function openFontDb() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(FONT_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(FONT_STORE_NAME)) {
+        db.createObjectStore(FONT_STORE_NAME, { keyPath: 'family' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveFontToDb(entry) {
+  try {
+    const db = await openFontDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(FONT_STORE_NAME, 'readwrite');
+      tx.objectStore(FONT_STORE_NAME).put(entry);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch { /* ignore persistence failures */ }
+}
+
+export async function loadSavedCustomFonts() {
+  try {
+    const db = await openFontDb();
+    const rows = await new Promise((resolve, reject) => {
+      const tx = db.transaction(FONT_STORE_NAME, 'readonly');
+      const req = tx.objectStore(FONT_STORE_NAME).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+    for (const entry of rows) {
+      if (!entry?.family || !entry?.dataUrl) continue;
+      if (customFonts.some((f) => f.family === entry.family)) continue;
+      try {
+        const face = new FontFace(entry.family, `url(${entry.dataUrl})`);
+        await face.load();
+        document.fonts.add(face);
+        customFonts.push(entry);
+      } catch { /* skip corrupt entry */ }
+    }
+    return customFonts.length;
+  } catch {
+    return 0;
+  }
+}
+
+export async function removeCustomFont(family) {
+  const idx = customFonts.findIndex((f) => f.family === family);
+  if (idx >= 0) customFonts.splice(idx, 1);
+  try {
+    const db = await openFontDb();
+    await new Promise((resolve) => {
+      const tx = db.transaction(FONT_STORE_NAME, 'readwrite');
+      tx.objectStore(FONT_STORE_NAME).delete(family);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch { /* ignore */ }
+}
+
 export function getAllFonts() {
   return [...customFonts, ...FONTS];
 }
@@ -75,7 +144,10 @@ export async function loadCustomFontFile(file) {
     isCustom: true,
     dataUrl,
   };
+  const existingIdx = customFonts.findIndex((f) => f.family === cleanName);
+  if (existingIdx >= 0) customFonts.splice(existingIdx, 1);
   customFonts.unshift(entry);
+  await saveFontToDb(entry);
   return entry;
 }
 
