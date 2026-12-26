@@ -132,12 +132,37 @@ export async function removeCustomFont(family) {
   } catch { /* ignore */ }
 }
 
+export const LEGACY_NEPALI_FONTS = [
+  { family: 'Preeti', label: 'Preeti (Auto Unicode→Preeti)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'नेपाली शुभकामना' },
+  { family: 'Kantipur', label: 'Kantipur (Auto Unicode→Kantipur)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'दशैंको शुभकामना' },
+  { family: 'Ganesh', label: 'Ganesh (Auto Unicode→Ganesh)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'शुभ विवाह' },
+  { family: 'Ananda', label: 'Ananda (Auto Unicode→Ananda)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'हार्दिक बधाई' },
+  { family: 'Fontasy Himali', label: 'Fontasy Himali (Auto-Convert)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'ताजा समाचार' },
+  { family: 'Sagarmatha', label: 'Sagarmatha (Auto-Convert)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'नेपालको पहिचान' },
+  { family: 'PCS Nepali', label: 'PCS Nepali (Auto-Convert)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'सूचना तथा जानकारी' },
+  { family: 'Himalb', label: 'Himalb (Auto-Convert)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'शुभकामना सन्देश' },
+  { family: 'Everest', label: 'Everest (Auto-Convert)', script: 'ne', category: 'Legacy', encoding: 'preeti', weights: [400, 700], sample: 'हार्दिक नमस्ते' },
+];
+
+const LEGACY_NAME_RE = /preeti|kantipur|ganesh|ananda|himali|himalb|sagarmatha|pcs\s*nepali|everest|kruti|navjeevan|rukmini|kanchan|kalimati/i;
+
+export function detectLegacyEncoding(name = '') {
+  return LEGACY_NAME_RE.test(String(name)) ? 'preeti' : 'unicode';
+}
+
+export function isLegacyPreetiFont(family = '') {
+  const f = getAllFonts().find((x) => x.family === family);
+  if (f && f.encoding === 'preeti') return true;
+  return LEGACY_NAME_RE.test(String(family));
+}
+
 export function getAllFonts() {
-  return [...customFonts, ...FONTS];
+  return [...customFonts, ...FONTS, ...LEGACY_NEPALI_FONTS];
 }
 
 export async function loadCustomFontFile(file) {
   const cleanName = file.name.replace(/\.(ttf|otf|woff2?|TTF|OTF|WOFF2?)$/, '').replace(/[-_]+/g, ' ').trim();
+  const encoding = detectLegacyEncoding(cleanName);
   const dataUrl = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
@@ -151,11 +176,12 @@ export async function loadCustomFontFile(file) {
 
   const entry = {
     family: cleanName,
-    label: cleanName + ' (Custom)',
+    label: encoding === 'preeti' ? `${cleanName} (Legacy Auto-Convert)` : `${cleanName} (Custom)`,
     script: 'ne',
-    category: 'Custom',
+    category: encoding === 'preeti' ? 'Legacy' : 'Custom',
+    encoding,
     weights: [400, 700],
-    sample: 'मेरो कस्टम फन्ट / Preeti / AMS',
+    sample: 'पत्र / शुभकामना / नेपाल',
     isCustom: true,
     dataUrl,
   };

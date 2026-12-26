@@ -3,6 +3,21 @@
 
 import { SHAPES, NEPALI_ART } from './elements-library.js';
 import { generateQRSvg } from './qr.js';
+import { unicodeToPreeti, hasDevanagari } from './nepali-engine.js';
+import { isLegacyPreetiFont } from './fonts.js';
+
+function resolveExportText(l) {
+  const raw = String(l.text || '');
+  const useLegacy = l.fontEncoding === 'preeti' || (l.fontEncoding !== 'unicode' && isLegacyPreetiFont(l.fontFamily));
+  return useLegacy && hasDevanagari(raw) ? unicodeToPreeti(raw) : raw;
+}
+
+function splitGraphemes(str) {
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+    return Array.from(new Intl.Segmenter('ne', { granularity: 'grapheme' }).segment(str), (s) => s.segment);
+  }
+  return Array.from(str);
+}
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -125,6 +140,8 @@ function wrapTextLines(ctx, text, maxWidth) {
 }
 
 function drawTextLayer(ctx, l, texImg = null) {
+  const displayText = resolveExportText(l);
+  const isDev = hasDevanagari(displayText);
   const fontSize = l.fontSize || 40;
   const weight = l.fontWeight || 700;
   const style = l.italic ? 'italic ' : '';
@@ -135,13 +152,13 @@ function drawTextLayer(ctx, l, texImg = null) {
   ctx.font = `${style}${weight} ${fontSize}px "${family}", "Noto Sans Devanagari", sans-serif`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = align;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = `${l.letterSpacing || 0}px`;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = isDev ? '0px' : `${l.letterSpacing || 0}px`;
 
   // Curved / Arc Text
   const curve = Number(l.curve || 0);
-  if (Math.abs(curve) >= 5 && !String(l.text || '').includes('\n')) {
-    const str = String(l.text || '');
-    const chars = Array.from(str);
+  if (Math.abs(curve) >= 5 && !displayText.includes('\n')) {
+    const str = displayText;
+    const chars = splitGraphemes(str);
     const totalW = Math.max(40, ctx.measureText(str).width);
     const radius = Math.max(fontSize * 1.4, (totalW * 180) / (Math.abs(curve) * Math.PI * 1.4));
     const sign = curve > 0 ? 1 : -1;
@@ -173,7 +190,7 @@ function drawTextLayer(ctx, l, texImg = null) {
     return;
   }
 
-  const lines = wrapTextLines(ctx, l.text, Math.max(20, l.w));
+  const lines = wrapTextLines(ctx, displayText, Math.max(20, l.w));
   const totalH = lines.length * lh;
   const startY = -totalH / 2 + lh / 2;
   const anchorX = align === 'left' ? -l.w / 2 : align === 'right' ? l.w / 2 : 0;

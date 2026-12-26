@@ -295,7 +295,7 @@ export const TEMPLATES_17CAT = [
     layers: [
       L({ type: 'overlay', name: 'Top Shade', x: 0, y: 0, w: 1080, h: 420, gradient: 'linear-gradient(180deg, rgba(10,16,30,0.72) 0%, rgba(10,16,30,0) 100%)' }),
       L({ type: 'overlay', name: 'Bot Shade', x: 0, y: 760, w: 1080, h: 590, gradient: 'linear-gradient(180deg, rgba(10,16,30,0) 0%, rgba(10,16,30,0.92) 70%, rgba(8,12,24,0.98) 100%)' }),
-      L({ type: 'text', name: 'Eyebrow', x: 80, y: 76, w: 920, h: 42, text: 'EXPLORE HIMALAYAS  •  नेपाल भ्रमण २०८३', fontFamily: 'Space Grotesk', fontSize: 24, fontWeight: 700, color: '#fde68a', align: 'center', letterSpacing: 3 }),
+      L({ type: 'text', name: 'Eyebrow', x: 80, y: 76, w: 920, h: 42, text: 'EXPLORE HIMALAYAS  •  नेपाल भ्रमण २०८३', fontFamily: 'Space Grotesk', fontSize: 24, fontWeight: 700, color: '#fde68a', align: 'center', letterSpacing: 0 }),
       L({ type: 'text', name: 'Hero', x: 60, y: 126, w: 960, h: 170, text: 'स्वर्गको अनुभूति\nनेपाल यात्रा', fontFamily: 'Rozha One', fontSize: 96, fontWeight: 400, color: '#ffffff', align: 'center', lineHeight: 1.06, shadowBlur: 18 }),
       L({ type: 'shape', name: 'Price Badge', x: 700, y: 920, w: 300, h: 120, shapeId: 'round-rect', fill: '#dc143c', radius: 18 }),
       L({ type: 'text', name: 'Price Txt', x: 700, y: 938, w: 300, h: 86, text: 'रु. १२,९९९\nप्रति व्यक्ति', fontFamily: 'Anek Devanagari', fontSize: 34, fontWeight: 800, color: '#ffffff', align: 'center', lineHeight: 1.25 }),

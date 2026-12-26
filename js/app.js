@@ -1,7 +1,7 @@
 // AksharLabs Studio — Main Application Controller
-import { getAllFonts, loadCustomFontFile, loadSavedCustomFonts, getFontByFamily } from './fonts.js';
+import { getAllFonts, loadCustomFontFile, loadSavedCustomFonts, getFontByFamily, isLegacyPreetiFont } from './fonts.js';
 import {
-  transliterateWord, transliterateText, unicodeToPreeti, preetiToUnicode,
+  transliterateWord, transliterateText, unicodeToPreeti, preetiToUnicode, hasDevanagari,
   toNepaliDigits, toEnglishDigits, getTodayNepaliDate, fetchLiveNepaliDate, getNepalClock, createVoiceTyper,
 } from './nepali-engine.js';
 import {
@@ -112,7 +112,9 @@ function applyTheme() {
 function closeMobileSheets() {
   $('#side-drawer')?.classList.remove('mob-open');
   $('#inspector')?.classList.remove('mob-open');
-  $('#mobile-sheet-backdrop')?.classList.remove('open');
+  const bd = $('#mobile-sheet-backdrop');
+  bd?.classList.remove('open');
+  bd?.classList.remove('non-blocking');
   $$('.mob-tool-btn').forEach((b) => b.classList.remove('active'));
 }
 
@@ -122,13 +124,14 @@ function openMobileSheet(target) {
   if (target === 'inspector') {
     renderInspector();
     $('#inspector')?.classList.add('mob-open');
+    bd?.classList.add('open', 'non-blocking');
   } else {
     state.drawer = target;
     state.drawerCollapsed = false;
     renderDrawer();
     $('#side-drawer')?.classList.add('mob-open');
+    bd?.classList.add('open');
   }
-  bd?.classList.add('open');
   $$(`.mob-tool-btn[data-mob-sheet="${target}"]`).forEach((b) => b.classList.add('active'));
 }
 
@@ -558,6 +561,13 @@ function createLayerDomElement(l, interactive = true) {
   content.className = 'layer-item-content';
 
   if (l.type === 'text') {
+    const rawText = String(l.text || '');
+    const useLegacy = l.fontEncoding === 'preeti' || (l.fontEncoding !== 'unicode' && isLegacyPreetiFont(l.fontFamily));
+    const displayText = useLegacy && hasDevanagari(rawText) && !(interactive && state.editingTextId === l.id)
+      ? unicodeToPreeti(rawText)
+      : rawText;
+    const isDev = hasDevanagari(displayText);
+
     const t = document.createElement('div');
     t.className = 'text-node';
     t.style.fontFamily = `"${l.fontFamily || 'Noto Sans Devanagari'}", "Noto Sans Devanagari", sans-serif`;
@@ -566,7 +576,7 @@ function createLayerDomElement(l, interactive = true) {
     t.style.color = l.color || '#ffffff';
     t.style.textAlign = l.align || 'center';
     t.style.lineHeight = l.lineHeight || 1.25;
-    t.style.letterSpacing = (l.letterSpacing || 0) + 'px';
+    t.style.letterSpacing = isDev ? '0px' : (l.letterSpacing || 0) + 'px';
     if (l.effect === 'banner' || l.highlight || l.bgEnabled) {
       t.style.background = l.bgColor || l.highlight || '#dc143c';
       t.style.padding = `${l.bgPadY ?? 6}px ${l.bgPadX ?? 16}px`;
@@ -576,7 +586,7 @@ function createLayerDomElement(l, interactive = true) {
       t.style.alignSelf = l.align === 'left' ? 'flex-start' : l.align === 'right' ? 'flex-end' : 'center';
     }
     const curveVal = Number(l.curve || 0);
-    if (Math.abs(curveVal) >= 5 && !String(l.text || '').includes('\n') && !(interactive && state.editingTextId === l.id)) {
+    if (Math.abs(curveVal) >= 5 && !displayText.includes('\n') && !(interactive && state.editingTextId === l.id)) {
       const vw = Math.max(120, l.w);
       const vh = Math.max(80, l.h);
       const cy = vh / 2 + (curveVal > 0 ? -curveVal * 0.2 : Math.abs(curveVal) * 0.2);
@@ -585,31 +595,31 @@ function createLayerDomElement(l, interactive = true) {
       t.innerHTML = `<svg viewBox="0 0 ${vw} ${vh}" width="100%" height="100%" style="overflow:visible;">
         <defs><path id="${pid}" d="M 10 ${cy + dip * 0.45} Q ${vw / 2} ${cy - dip} ${vw - 10} ${cy + dip * 0.45}" fill="none"/></defs>
         <text fill="${l.color || '#ffffff'}" stroke="${l.strokeWidth > 0 ? (l.stroke || '#000') : 'none'}" stroke-width="${(l.strokeWidth || 0) * 2}" paint-order="stroke" font-family="${escapeHtml(l.fontFamily || 'Noto Sans Devanagari')}, sans-serif" font-size="${l.fontSize || 40}" font-weight="${l.fontWeight || 700}" text-anchor="middle">
-          <textPath href="#${pid}" startOffset="50%">${escapeHtml(l.text || '')}</textPath>
+          <textPath href="#${pid}" startOffset="50%">${escapeHtml(displayText)}</textPath>
         </text>
       </svg>`;
     } else {
-      const hasGradOrGold = (l.colorMode === 'gradient' && l.grad1 && l.grad2) || l.effect === 'gold';
+      const hasGradOrGold = (l.colorMode === 'texture' && l.textureSrc) || (l.colorMode === 'gradient' && l.grad1 && l.grad2) || l.effect === 'gold';
       const has3d = Number(l.depth3d || 0) > 0;
       if (hasGradOrGold && has3d && !(interactive && state.editingTextId === l.id)) {
         // Two-layer stack so Chromium paints 3D extrusion BEHIND the gleaming gradient face!
         const wrap = document.createElement('div');
         wrap.style.cssText = 'position:relative;width:100%;display:grid;';
         const back = document.createElement('div');
-        back.textContent = l.text || '';
+        back.textContent = displayText;
         const dCol = l.depthColor || '#1e1b24';
         const steps = [];
         for (let d = 1; d <= Number(l.depth3d); d++) steps.push(`${(d * 0.9).toFixed(1)}px ${(d * 0.9).toFixed(1)}px 0 ${dCol}`);
         back.style.cssText = `grid-area:1/1;color:${dCol};text-shadow:${steps.join(',')};pointer-events:none;white-space:pre-wrap;`;
         const front = document.createElement('div');
-        front.textContent = l.text || '';
+        front.textContent = displayText;
         const fCss = getTextEffectCss({ ...l, depth3d: 0 });
         Object.assign(front.style, fCss, { gridArea: '1/1', position: 'relative', zIndex: '1', whiteSpace: 'pre-wrap' });
         wrap.append(back, front);
         t.appendChild(wrap);
       } else {
         Object.assign(t.style, getTextEffectCss(l));
-        t.textContent = l.text || '';
+        t.textContent = displayText;
       }
     }
 
@@ -2249,22 +2259,26 @@ function openConverterModal() {
 function openFontPickerModal(layer) {
   let scriptFilter = 'all';
   let q = '';
-  const samplePreview = (layer.text || 'दशैंको शुभकामना').split('\n')[0].slice(0, 28);
+  const samplePreview = (layer.text || 'पत्र • शुभकामना • नेपाल').split('\n')[0].slice(0, 28);
 
   openModal(`
     <div class="modal-header">
-      <h3>Choose Font (${getAllFonts().length} Built-in + Custom Upload)</h3>
+      <h3>Choose Font (${getAllFonts().length} Fonts + Custom Upload)</h3>
       <button class="icon-btn sm" data-close-modal>✕</button>
     </div>
     <div class="modal-body">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input class="input" id="fp-search" placeholder="Search font family..." style="flex:1;min-width:160px;"/>
-        <div class="segmented" id="fp-tabs" style="width:200px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input class="input" id="fp-search" placeholder="Search font (Preeti, Kantipur, Rozha...)" style="flex:1;min-width:150px;"/>
+        <div class="segmented" id="fp-tabs" style="width:auto;">
           <button data-sc="all" class="active">All</button>
           <button data-sc="ne">नेपाली</button>
-          <button data-sc="en">English</button>
+          <button data-sc="legacy">Legacy</button>
+          <button data-sc="en">EN</button>
         </div>
-        <button class="btn btn-gold btn-sm" id="fp-upload">+ Upload Font</button>
+        <button class="btn btn-gold btn-sm" id="fp-upload">+ Upload .ttf</button>
+      </div>
+      <div id="fp-legacy-note" class="hidden" style="font-size:11.5px;color:var(--text-secondary);background:var(--gold-soft);padding:8px 10px;border-radius:8px;border:1px solid rgba(217,119,6,0.28);">
+        <strong>Auto-Convert चालु छ:</strong> Unicode मै लेख्दा पनि <b>Preeti, Kantipur, Ganesh, Ananda</b> जस्ता legacy font मा स्वत: convert भएर देखिन्छ। (तपाईंको Licensed <code>.ttf/.otf</code> एक पटक Upload गर्नुहोस् — स्थायी save हुन्छ।)
       </div>
       <div class="font-list" id="fp-list"></div>
     </div>
@@ -2272,26 +2286,34 @@ function openFontPickerModal(layer) {
     onMount: (root, close) => {
       const render = () => {
         const list = $('#fp-list', root);
+        $('#fp-legacy-note', root)?.classList.toggle('hidden', scriptFilter !== 'legacy');
         const filtered = getAllFonts().filter((f) => {
-          if (scriptFilter !== 'all' && f.script !== scriptFilter) return false;
-          if (q && !f.label.toLowerCase().includes(q.toLowerCase())) return false;
+          if (scriptFilter === 'legacy' && f.category !== 'Legacy' && f.encoding !== 'preeti') return false;
+          if (scriptFilter === 'ne' && (f.script !== 'ne' || f.category === 'Legacy')) return false;
+          if (scriptFilter === 'en' && f.script !== 'en') return false;
+          if (q && !f.label.toLowerCase().includes(q.toLowerCase()) && !f.family.toLowerCase().includes(q.toLowerCase())) return false;
           return true;
         });
-        list.innerHTML = filtered.map((f) => `
-          <button class="font-row ${layer.fontFamily === f.family ? 'active' : ''}" data-fam="${escapeHtml(f.family)}">
+        list.innerHTML = filtered.map((f) => {
+          const isLeg = f.encoding === 'preeti' || f.category === 'Legacy';
+          const previewText = f.script === 'en' ? f.sample : (isLeg ? unicodeToPreeti(samplePreview) : samplePreview);
+          return `
+          <button class="font-row ${layer.fontFamily === f.family ? 'active' : ''}" data-fam="${escapeHtml(f.family)}" data-enc="${isLeg ? 'preeti' : 'unicode'}">
             <div style="min-width:0;flex:1;">
-              <div class="font-sample" style="font-family:'${escapeHtml(f.family)}','Noto Sans Devanagari',sans-serif;">${escapeHtml(f.script === 'en' ? f.sample : samplePreview)}</div>
-              <div style="font-size:10.5px;color:var(--text-muted);">${escapeHtml(f.label)}</div>
+              <div class="font-sample" style="font-family:'${escapeHtml(f.family)}','Noto Sans Devanagari',sans-serif;">${escapeHtml(previewText)}</div>
+              <div style="font-size:10.5px;color:var(--text-muted);">${escapeHtml(f.label)}${isLeg ? ' • Auto Preeti' : ''}</div>
             </div>
             <span class="font-tag">${f.category}</span>
-          </button>
-        `).join('');
+          </button>`;
+        }).join('');
         $$('[data-fam]', list).forEach((b) => {
           b.onclick = () => {
             layer.fontFamily = b.dataset.fam;
+            layer.fontEncoding = b.dataset.enc || 'unicode';
             commitChange();
             renderArtboard();
             renderInspector();
+            if (b.dataset.enc === 'preeti') toast(`${b.dataset.fam} selected — Auto Unicode→Legacy ON!`, 'success');
             close();
           };
         });
@@ -2418,6 +2440,123 @@ function openShortcutsModal() {
   `);
 }
 
+// ─── अन्य (More) Menu: Tools, Fonts, Privacy Policy & About ──────────
+function openRomanNepaliModal() {
+  openModal(`
+    <div class="modal-header">
+      <h3>Roman → नेपाली Typing Tool</h3>
+      <button class="icon-btn sm" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field-label">Type in Romanized English (e.g. namaste nepal, shubha dashain, patra)</label>
+      <textarea class="textarea" id="rn-in" rows="3" placeholder="namaste nepal, patra, shubhakamana..."></textarea>
+      <label class="field-label">Nepali Unicode Output</label>
+      <textarea class="textarea" id="rn-out" rows="3" readonly style="font-family:'Anek Devanagari','Noto Sans Devanagari',sans-serif;font-size:18px;"></textarea>
+      <div class="row-2">
+        <button class="btn btn-secondary" id="rn-copy">Copy Nepali</button>
+        <button class="btn btn-primary" id="rn-insert">Insert on Canvas</button>
+      </div>
+    </div>
+  `, {
+    onMount: (root, close) => {
+      const inp = $('#rn-in', root);
+      const out = $('#rn-out', root);
+      inp.oninput = () => { out.value = transliterateText(inp.value || ''); };
+      $('#rn-copy', root).onclick = () => {
+        if (!out.value) return;
+        navigator.clipboard?.writeText(out.value).catch(() => {});
+        toast('Nepali text copied!', 'success');
+      };
+      $('#rn-insert', root).onclick = () => {
+        if (!out.value.trim()) return;
+        if (state.view !== 'editor') switchView('editor');
+        const nl = makeLayer({ type: 'text', name: 'Nepali Text', text: out.value.trim(), fontFamily: 'Anek Devanagari', fontSize: 56, fontWeight: 700, color: '#ffffff', x: 120, y: Math.round(state.doc.height / 2 - 50), w: state.doc.width - 240, h: 110, align: 'center' });
+        getActivePage().layers.push(nl);
+        state.selectedIds = [nl.id];
+        commitChange(); renderEditorAll(); close();
+        toast('Inserted onto canvas!', 'success');
+      };
+    },
+  });
+}
+
+function openPrivacyModal() {
+  openModal(`
+    <div class="modal-header">
+      <h3>Privacy Policy — अक्षर (AksharLabs Studio)</h3>
+      <button class="icon-btn sm" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body" style="font-size:13px;line-height:1.65;color:var(--text-secondary);">
+      <p><strong style="color:var(--text-primary);">१००% Private &amp; Browser-Local Design Studio</strong></p>
+      <p>• <strong>No Uploads to Servers:</strong> तपाईंले Upload गर्नुभएको फोटो, डिजाइन, draft, र custom font तपाईंको आफ्नै ब्राउजरको <code>localStorage</code> / <code>IndexedDB</code> भित्र मात्र सुरक्षित रहन्छ।</p>
+      <p>• <strong>No Login, No Tracking:</strong> हामी कुनै account, email, phone number वा व्यक्तिगत विवरण संकलन गर्दैनौं।</p>
+      <p>• <strong>External APIs:</strong> आजको मिति र पञ्चाङ्ग देखाउन <code>nepdate-api.khumnath.com.np</code> बाट सार्वजनिक मिति जानकारी मात्र fetch हुन्छ।</p>
+      <p>• <strong>Fonts &amp; Assets:</strong> Google Fonts खुला लाइसेन्समा प्रयोग गरिन्छन्। तपाईंले अपलोड गर्नुभएको Legacy/Custom font (Preeti, Kantipur, Ganesh, Ananda आदि) तपाईंको डिभाइसमै मात्र save हुन्छ।</p>
+      <p style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">Updated: December 2026 • aksharlabs.prchapagain.com.np</p>
+    </div>
+  `);
+}
+
+function openAboutModal() {
+  openModal(`
+    <div class="modal-header">
+      <h3>About अक्षर — AksharLabs Studio</h3>
+      <button class="icon-btn sm" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body" style="font-size:13px;line-height:1.65;color:var(--text-secondary);text-align:center;">
+      <img src="assets/icon-akshar.svg" alt="अक्षर" style="width:64px;height:64px;border-radius:16px;margin:4px auto 8px;display:block;box-shadow:var(--shadow-md);" />
+      <h4 style="margin:0;font-family:'Anek Devanagari',sans-serif;font-size:20px;color:var(--text-primary);">अक्षर — AksharLabs Studio</h4>
+      <p style="margin:2px 0 12px;color:var(--accent);font-weight:700;">अक्षरदेखि अनुभूतिसम्म • Free Forever</p>
+      <p style="text-align:left;">नेपाली डिजाइनर, मिडियाकर्मी, व्यापारी, विद्यार्थी र सिर्जनाकर्ताहरूका लागि बनाइएको छिटो, नि:शुल्क र Zero-Watermark नेपाली ग्राफिक डिजाइन स्टुडियो।</p>
+      <div style="text-align:left;background:var(--bg-elevated);border-radius:12px;padding:12px;margin:10px 0;font-size:12.5px;">
+        ✓ ५५०+ एडिटेबल नेपाली टेम्पलेट (१७ क्याटेगोरी)<br/>
+        ✓ ५४+ Unicode नेपाली फन्ट + Legacy Auto-Convert (Preeti/Kantipur/Ganesh/Ananda)<br/>
+        ✓ लाइभ NepDate पात्रो र पञ्चाङ्ग कार्ड (Asia/Kathmandu)<br/>
+        ✓ 3D Extrusion, Gradient, Texture Fill र 4K Export (PNG/JPG/WebP/SVG/PDF)
+      </div>
+      <p style="font-size:11.5px;color:var(--text-muted);">© 2026 AksharLabs Studio • aksharlabs.prchapagain.com.np</p>
+    </div>
+  `);
+}
+
+function openMoreMenuModal() {
+  openModal(`
+    <div class="modal-header">
+      <h3>अन्य (More Tools &amp; Info)</h3>
+      <button class="icon-btn sm" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+      <button class="btn btn-secondary" id="more-converter" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
+        <span style="font-size:20px;">🔄</span><strong>Unicode ↔ Preeti</strong><small style="color:var(--text-muted);font-weight:500;">Instant Converter</small>
+      </button>
+      <button class="btn btn-secondary" id="more-roman" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
+        <span style="font-size:20px;">⌨️</span><strong>Roman → नेपाली</strong><small style="color:var(--text-muted);font-weight:500;">Easy Typing Tool</small>
+      </button>
+      <button class="btn btn-secondary" id="more-fonts" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
+        <span style="font-size:20px;">🔤</span><strong>Font Upload (.ttf)</strong><small style="color:var(--text-muted);font-weight:500;">Preeti / Kantipur / AMS</small>
+      </button>
+      <button class="btn btn-secondary" id="more-shortcuts" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
+        <span style="font-size:20px;">⚡</span><strong>Shortcuts</strong><small style="color:var(--text-muted);font-weight:500;">Quick Keys Guide</small>
+      </button>
+      <button class="btn btn-secondary" id="more-privacy" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
+        <span style="font-size:20px;">🔒</span><strong>Privacy Policy</strong><small style="color:var(--text-muted);font-weight:500;">100% Local Data</small>
+      </button>
+      <button class="btn btn-secondary" id="more-about" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
+        <span style="font-size:20px;">ℹ️</span><strong>About अक्षर</strong><small style="color:var(--text-muted);font-weight:500;">AksharLabs Studio</small>
+      </button>
+    </div>
+  `, {
+    onMount: (root) => {
+      $('#more-converter', root).onclick = () => openConverterModal();
+      $('#more-roman', root).onclick = () => openRomanNepaliModal();
+      $('#more-fonts', root).onclick = () => $('#input-font-upload')?.click();
+      $('#more-shortcuts', root).onclick = () => openShortcutsModal();
+      $('#more-privacy', root).onclick = () => openPrivacyModal();
+      $('#more-about', root).onclick = () => openAboutModal();
+    },
+  });
+}
+
 // ─── Global Event Wiring ─────────────────────────────────────────────
 function bindEvents() {
   applyTheme();
@@ -2440,6 +2579,9 @@ function bindEvents() {
   $('#btn-sidebar-new').onclick = () => openNewBlank();
   $('#btn-sidebar-search').onclick = () => { switchView('templates'); $('#tpl-search-input')?.focus(); };
   $('#btn-reset-cat').onclick = () => { tplCategory = 'All'; tplSearch = ''; $('#tpl-search-input').value = ''; renderGallery(); };
+  $('#btn-nav-more')?.addEventListener('click', openMoreMenuModal);
+  $('#btn-sidebar-more')?.addEventListener('click', openMoreMenuModal);
+  $('#mob-nav-more')?.addEventListener('click', openMoreMenuModal);
   $('#btn-nav-converter')?.addEventListener('click', openConverterModal);
   $('#mob-nav-search').onclick = () => { switchView('templates'); setTimeout(() => $('#tpl-search-input')?.focus(), 80); };
   $('#mob-fab-new').onclick = () => openNewBlank();

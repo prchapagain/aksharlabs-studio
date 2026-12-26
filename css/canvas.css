@@ -89,6 +89,9 @@
   white-space: pre-wrap;
   outline: none;
   line-height: 1.25;
+  font-variant-ligatures: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+  text-rendering: optimizeLegibility;
 }
 .text-node[contenteditable="true"] {
   caret-color: var(--accent);

@@ -1245,15 +1245,19 @@
     bottom: 0 !important;
     top: auto !important;
     width: 100% !important;
-    max-height: 60vh !important;
-    height: 56vh !important;
+    max-height: 46vh !important;
+    height: 42vh !important;
     border: none !important;
     border-top: 1px solid var(--border-default) !important;
-    border-radius: 20px 20px 0 0 !important;
-    box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.24) !important;
+    border-radius: 18px 18px 0 0 !important;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.18) !important;
     z-index: 70 !important;
     transform: translateY(105%);
-    transition: transform 240ms var(--ease-out);
+    transition: transform 220ms var(--ease-out);
+  }
+  .inspector {
+    max-height: 39vh !important;
+    height: 36vh !important;
   }
   .side-drawer.mob-open,
   .inspector.mob-open {
@@ -1264,27 +1268,31 @@
     content: '';
     position: absolute;
     left: 50%;
-    top: 7px;
+    top: 6px;
     transform: translateX(-50%);
-    width: 40px;
-    height: 4px;
+    width: 36px;
+    height: 3.5px;
     border-radius: 99px;
     background: var(--border-strong);
   }
   .side-drawer .drawer-header,
   .inspector .drawer-header {
-    padding-top: 18px;
+    padding: 14px 14px 8px;
     position: relative;
   }
 
   .mobile-sheet-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.28);
+    background: rgba(15, 23, 42, 0.08);
     z-index: 65;
   }
   .mobile-sheet-backdrop.open {
     display: block;
+  }
+  .mobile-sheet-backdrop.non-blocking {
+    background: transparent;
+    pointer-events: none;
   }
 
   .canvas-column {
