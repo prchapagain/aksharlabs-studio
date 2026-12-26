@@ -847,7 +847,7 @@ kbd {
   color: var(--accent);
 }
 
-/* PixelLab Pro Controls: Gradient Presets & Mobile D-Pad Nudger */
+/* Akshar Pro Controls: Gradient Presets & Mobile D-Pad Nudger */
 .grad-presets {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -319,7 +319,7 @@ function renderGallery() {
     {
       cls: 'ad-crimson',
       tag: 'Akshar Studio · New',
-      title: 'PixelLab स्टाइल 3D & Texture Fill',
+      title: 'Akshar Pro 3D & Texture Fill',
       sub: 'अक्षरभित्रै गोल्ड, फायर वा आफ्नै फोटो Texture राख्नुहोस् — 100% Free & Zero Watermark',
       cta: 'अहिले Try गर्नुहोस् →',
       action: () => switchView('editor'),
@@ -1607,7 +1607,7 @@ function renderTransformInspector(body, l) {
       <div class="slider-row"><span class="field-label" style="min-width:34px;">TiltX</span><input type="range" id="lskewx" min="-28" max="28" value="${l.skewX || 0}"/><span class="slider-val">${l.skewX || 0}°</span></div>
       <div class="slider-row"><span class="field-label" style="min-width:34px;">TiltY</span><input type="range" id="lskewy" min="-28" max="28" value="${l.skewY || 0}"/><span class="slider-val">${l.skewY || 0}°</span></div>
     </div>
-    <div class="insp-title" style="margin-top:4px;">Position Nudger (PixelLab D-Pad)
+    <div class="insp-title" style="margin-top:4px;">Position Nudger (Precision D-Pad)
       <select id="dpad-step" style="font-size:10px;padding:1px 4px;border:1px solid var(--border-default);border-radius:4px;background:var(--bg-input);">
         <option value="1" ${nudgeStep === 1 ? 'selected' : ''}>1px</option>
         <option value="5" ${nudgeStep === 5 ? 'selected' : ''}>5px</option>
@@ -1698,7 +1698,7 @@ function renderTextInspector(body, l) {
       <label class="input-prefix"><span>LS</span><input type="number" step="0.5" id="t-ls" value="${l.letterSpacing || 0}"/></label>
     </div>
 
-    <div class="insp-title" style="margin-top:4px;">PixelLab Fill (Solid / Gradient / Texture)</div>
+    <div class="insp-title" style="margin-top:4px;">Text Fill (Solid / Gradient / Texture)</div>
     <div class="segmented" id="t-cmode">
       <button data-cm="solid" class="${mode === 'solid' ? 'active' : ''}">Solid</button>
       <button data-cm="gradient" class="${mode === 'gradient' ? 'active' : ''}">Gradient</button>

@@ -137,7 +137,7 @@ function drawTextLayer(ctx, l, texImg = null) {
   ctx.textAlign = align;
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${l.letterSpacing || 0}px`;
 
-  // Curved / Arc Text (PixelLab signature!)
+  // Curved / Arc Text
   const curve = Number(l.curve || 0);
   if (Math.abs(curve) >= 5 && !String(l.text || '').includes('\n')) {
     const str = String(l.text || '');
@@ -178,7 +178,7 @@ function drawTextLayer(ctx, l, texImg = null) {
   const startY = -totalH / 2 + lh / 2;
   const anchorX = align === 'left' ? -l.w / 2 : align === 'right' ? l.w / 2 : 0;
 
-  // PixelLab Text Background Pill
+  // Text Background Pill
   if (effect === 'banner' || l.highlight || l.bgEnabled) {
     const bgCol = l.bgColor || l.highlight || '#dc143c';
     const padX = l.bgPadX ?? fontSize * 0.34;
@@ -233,7 +233,7 @@ function drawTextLayer(ctx, l, texImg = null) {
     const sw = l.strokeWidth || 0;
     const depth = Number(l.depth3d || 0);
 
-    // Real PixelLab 3D Extrusion
+    // 3D Text Extrusion
     if (depth > 0) {
       const dCol = l.depthColor || '#1e1b24';
       ctx.fillStyle = dCol;
