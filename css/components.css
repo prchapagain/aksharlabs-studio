@@ -1,4 +1,4 @@
-/* NepSnap Studio — Reusable UI Components */
+/* AksharLabs Studio — Reusable UI Components */
 
 /* Buttons */
 .btn {
@@ -73,6 +73,18 @@
 }
 .btn-gold:hover:not(:disabled) {
   background: rgba(229, 169, 59, 0.24);
+}
+.akshar-motion-hero .btn-gold,
+.akshar-house-ad .btn-gold {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #231000;
+  font-weight: 800;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+.akshar-motion-hero .btn-gold:hover,
+.akshar-house-ad .btn-gold:hover {
+  background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
 }
 
 .btn-danger {

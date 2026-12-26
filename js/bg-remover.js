@@ -1,4 +1,4 @@
-// NepSnap Studio — 100% Local On-Device Background Remover
+// AksharLabs Studio — 100% Local On-Device Background Remover
 // Edge flood-fill smart cutout + global color key + soft feathering + interactive erase/restore brush.
 
 export class BgRemoverEngine {

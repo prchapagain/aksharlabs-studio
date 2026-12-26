@@ -72,7 +72,7 @@ export const TEMPLATES = [
     ],
   },
 
-  // 2. Dashain — Royal Mandala Portrait Card (Replaceable Photo Slot — aNepali Style!)
+  // 2. Dashain — Royal Mandala Portrait Card (Replaceable Photo Slot)
   {
     id: 'dashain-photo-card',
     keywords: 'dashain card photo frame portrait sender business bijayadashami',
@@ -172,7 +172,7 @@ export const TEMPLATES = [
     ],
   },
 
-  // 7. Wedding — Authentic Handmade Nepali Lokta Paper Card (4:5 — Matching aNepali's Hit!)
+  // 7. Wedding — Authentic Handmade Nepali Lokta Paper Card (4:5)
   {
     id: 'wedding-lokta-paper',
     keywords: 'wedding bihe bibaha marriage lokta nepali paper nimantrana card vivah',
@@ -220,7 +220,7 @@ export const TEMPLATES = [
     ],
   },
 
-  // 9. Sports — Man of the Match (4:5 Full-Bleed Action Cricket — Matching aNepali!)
+  // 9. Sports — Man of the Match (4:5 Full-Bleed Action Cricket)
   {
     id: 'sports-man-of-match',
     keywords: 'sports cricket npl man of the match player trophy stadium live',

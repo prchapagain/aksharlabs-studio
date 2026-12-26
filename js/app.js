@@ -2,7 +2,7 @@
 import { getAllFonts, loadCustomFontFile, loadSavedCustomFonts, getFontByFamily } from './fonts.js';
 import {
   transliterateWord, transliterateText, unicodeToPreeti, preetiToUnicode,
-  toNepaliDigits, toEnglishDigits, getTodayNepaliDate, fetchLiveNepaliDate, createVoiceTyper,
+  toNepaliDigits, toEnglishDigits, getTodayNepaliDate, fetchLiveNepaliDate, getNepalClock, createVoiceTyper,
 } from './nepali-engine.js';
 import {
   CANVAS_PRESETS, BUILTIN_BACKDROPS, COLOR_SWATCHES, COLOR_THEMES,
@@ -132,7 +132,10 @@ function openMobileSheet(target) {
   $$(`.mob-tool-btn[data-mob-sheet="${target}"]`).forEach((b) => b.classList.add('active'));
 }
 
-function switchView(view) {
+let handlingPopState = false;
+
+function switchView(view, { skipHistory = false } = {}) {
+  const prevView = state.view;
   state.view = view;
   document.body.className = 'view-' + view;
   closeMobileSheets();
@@ -145,6 +148,10 @@ function switchView(view) {
   const mFab = $('#mob-fab-new');
   if (mNav) mNav.classList.toggle('hidden', view === 'editor');
   if (mFab) mFab.classList.toggle('hidden', view === 'editor');
+
+  if (!skipHistory && !handlingPopState && prevView !== view) {
+    try { history.pushState({ view, akshar: true }, '', view === 'templates' ? '#home' : `#${view}`); } catch { /* ignore */ }
+  }
 
   if (view === 'templates') { renderGallery(); $('.gallery-main')?.scrollTo({ top: 0, behavior: 'auto' }); }
   if (view === 'drafts') renderDrafts();
@@ -185,7 +192,7 @@ function buildScaledArtboardNode(doc, page, maxSize = 236) {
   return el;
 }
 
-// ─── Gallery View (Clean aNepali / Canva Architecture) ───────────────
+// ─── Gallery View ───────────────
 const CATEGORY_META = [
   { id: 'नेपाली चाडपर्व तथा शुभकामना', label: 'चाडपर्व', bg: '#fce7f3', back: '#f9a8d4', img: 'assets/photo-dashain-thali.jpg' },
   { id: 'दैनिक पात्रो तथा तिथि', label: 'दैनिक पात्रो', bg: '#fef3c7', back: '#fbbf24', img: 'assets/bg-tihar.jpg' },
@@ -308,7 +315,33 @@ function renderGallery() {
   }
 
   const visible = filtered.slice(0, tplLimit);
-  visible.forEach((tpl) => {
+  const HOUSE_ADS = [
+    {
+      cls: 'ad-crimson',
+      tag: 'Akshar Studio · New',
+      title: 'PixelLab स्टाइल 3D & Texture Fill',
+      sub: 'अक्षरभित्रै गोल्ड, फायर वा आफ्नै फोटो Texture राख्नुहोस् — 100% Free & Zero Watermark',
+      cta: 'अहिले Try गर्नुहोस् →',
+      action: () => switchView('editor'),
+    },
+    {
+      cls: 'ad-royal',
+      tag: 'Free Tool',
+      title: 'Unicode ↔ Preeti Instant Converter',
+      sub: 'एक क्लिकमै Unicode र Preeti रूपान्तरण — सिधै पोस्टरमा राख्नुहोस्',
+      cta: 'Converter खोल्नुहोस् →',
+      action: () => openConverterModal(),
+    },
+    {
+      cls: 'ad-gold',
+      tag: 'Pro Feature · Free',
+      title: 'आफ्नै Font (Preeti / AMS / TTF) Save गर्नुहोस्',
+      sub: 'IndexedDB मा स्थायी save — पेज रिफ्रेस गर्दा पनि तपाईंको font हराउँदैन',
+      cta: 'Font Upload गर्नुहोस् →',
+      action: () => $('#input-font-upload')?.click(),
+    },
+  ];
+  visible.forEach((tpl, idx) => {
     const card = document.createElement('div');
     card.className = 'tpl-card';
     const thumb = document.createElement('div');
@@ -328,6 +361,22 @@ function renderGallery() {
     meta.innerHTML = `<div style="min-width:0;flex:1;"><div class="tpl-name">${escapeHtml(tpl.name)}</div><div class="tpl-sub">${escapeHtml(tpl.category)} · ${tpl.ratio}</div></div>`;
     card.append(thumb, meta);
     grid.appendChild(card);
+
+    if ((idx + 1) % 8 === 0 && tplCategory === 'All' && !q) {
+      const ad = HOUSE_ADS[Math.floor((idx + 1) / 8 - 1) % HOUSE_ADS.length];
+      const banner = document.createElement('div');
+      banner.className = `akshar-house-ad ${ad.cls}`;
+      banner.innerHTML = `
+        <div class="house-ad-copy">
+          <span class="house-ad-tag">${ad.tag}</span>
+          <h3>${ad.title}</h3>
+          <p>${ad.sub}</p>
+        </div>
+        <button class="btn btn-gold btn-sm house-ad-cta">${ad.cta}</button>
+      `;
+      banner.onclick = (ev) => { ev.stopPropagation(); ad.action(); };
+      grid.appendChild(banner);
+    }
   });
 
   if (filtered.length > tplLimit) {
@@ -2378,11 +2427,20 @@ function bindEvents() {
   };
 
   $('#btn-brand-home').onclick = () => switchView('templates');
+  $('#btn-editor-back')?.addEventListener('click', () => {
+    if (document.body.classList.contains('mob-sheet-active') || $('#side-drawer')?.classList.contains('mob-open') || $('#inspector')?.classList.contains('mob-open')) {
+      closeMobileSheets();
+    } else {
+      switchView('templates');
+    }
+  });
+  $('#hero-btn-create')?.addEventListener('click', () => openNewBlank());
+  $('#hero-btn-font')?.addEventListener('click', () => $('#input-font-upload')?.click());
   $$('[data-view]').forEach((b) => { b.onclick = () => switchView(b.dataset.view); });
   $('#btn-sidebar-new').onclick = () => openNewBlank();
   $('#btn-sidebar-search').onclick = () => { switchView('templates'); $('#tpl-search-input')?.focus(); };
   $('#btn-reset-cat').onclick = () => { tplCategory = 'All'; tplSearch = ''; $('#tpl-search-input').value = ''; renderGallery(); };
-  $('#btn-nav-converter').onclick = openConverterModal;
+  $('#btn-nav-converter')?.addEventListener('click', openConverterModal);
   $('#mob-nav-search').onclick = () => { switchView('templates'); setTimeout(() => $('#tpl-search-input')?.focus(), 80); };
   $('#mob-fab-new').onclick = () => openNewBlank();
   $('#mob-btn-home').onclick = () => switchView('templates');
@@ -2394,10 +2452,9 @@ function bindEvents() {
   $('#mobile-sheet-backdrop').onclick = closeMobileSheets;
   $$('[data-mob-sheet]').forEach((b) => { b.onclick = () => openMobileSheet(b.dataset.mobSheet); });
   $('#btn-drafts-new').onclick = () => openNewBlank();
-  
-  
-  $('#btn-open-converter').onclick = openConverterModal;
-  $('#btn-open-shortcuts').onclick = openShortcutsModal;
+
+  $('#btn-open-converter')?.addEventListener('click', openConverterModal);
+  $('#btn-open-shortcuts')?.addEventListener('click', openShortcutsModal);
   $('#btn-open-export').onclick = openExportModal;
 
   $('#tpl-search-input').oninput = (e) => { tplSearch = e.target.value; tplLimit = 24; renderGallery(); };
@@ -2721,7 +2778,15 @@ function bindEvents() {
   });
 }
 
-// ─── Live NepDate Strip & One-Click Panchang Card ────────────────────
+// ─── Live NepDate Strip, NPT Clock & One-Click Panchang Card ─────────
+function updateNepalClock() {
+  const el = $('#live-patro-clock');
+  if (!el) return;
+  const clk = getNepalClock();
+  el.textContent = `🕐 ${clk.en}`;
+  el.title = clk.ne ? `नेपाल समय: ${clk.ne}` : 'Nepal Standard Time (Asia/Kathmandu)';
+}
+
 function updateLivePatroStrip(info = getTodayNepaliDate()) {
   const bsEl = $('#live-patro-bs');
   const metaEl = $('#live-patro-meta');
@@ -2731,10 +2796,11 @@ function updateLivePatroStrip(info = getTodayNepaliDate()) {
     const parts = [info.formattedEn];
     if (info.panchanga?.tithiFull) parts.push(`तिथि: ${info.panchanga.tithiFull}`);
     if (info.panchanga?.nakshatra) parts.push(`नक्षत्र: ${info.panchanga.nakshatra}`);
-    if (info.timings?.sunrise) parts.push(`🌅 ${info.timings.sunrise}`);
+    if (info.timings?.sunrise) parts.push(`सूर्योदय: ${info.timings.sunrise}`);
     metaEl.textContent = parts.join(' • ');
   }
   if (dotEl) dotEl.classList.toggle('is-live', info.source === 'live');
+  updateNepalClock();
 }
 
 function openLivePatroCard(info = getTodayNepaliDate()) {
@@ -2787,12 +2853,53 @@ function openLivePatroCard(info = getTodayNepaliDate()) {
   toast(info.source === 'live' ? 'Live NepDate पात्रो कार्ड तयार!' : 'आजको पात्रो कार्ड तयार!', 'success');
 }
 
+// ─── Native Mobile App Back Button (History Guard) ──────────────────
+function setupAppBackNavigation() {
+  try {
+    if (!history.state || !history.state.akshar) {
+      history.replaceState({ view: 'templates', akshar: true }, '', '#home');
+    }
+  } catch { /* ignore */ }
+
+  window.addEventListener('popstate', (ev) => {
+    const modalRoot = $('#modal-root');
+    if (modalRoot && modalRoot.children.length > 0) {
+      modalRoot.innerHTML = '';
+      try { history.pushState({ view: state.view, akshar: true }, '', state.view === 'templates' ? '#home' : `#${state.view}`); } catch { /* ignore */ }
+      return;
+    }
+    const drawerOpen = $('#side-drawer')?.classList.contains('mob-open') || $('#inspector')?.classList.contains('mob-open');
+    if (drawerOpen) {
+      closeMobileSheets();
+      try { history.pushState({ view: state.view, akshar: true }, '', state.view === 'templates' ? '#home' : `#${state.view}`); } catch { /* ignore */ }
+      return;
+    }
+    const targetView = ev.state?.view;
+    handlingPopState = true;
+    if (targetView && ['templates', 'editor', 'drafts'].includes(targetView)) {
+      switchView(targetView, { skipHistory: true });
+    } else if (state.view !== 'templates') {
+      switchView('templates', { skipHistory: true });
+    } else if (tplCategory !== 'All' || tplSearch) {
+      tplCategory = 'All';
+      tplSearch = '';
+      const s = $('#tpl-search-input');
+      if (s) s.value = '';
+      renderGallery();
+      try { history.pushState({ view: 'templates', akshar: true }, '', '#home'); } catch { /* ignore */ }
+    }
+    handlingPopState = false;
+  });
+}
+
 // ─── Boot ────────────────────────────────────────────────────────────
 loadActiveOrDefault();
 bindEvents();
+setupAppBackNavigation();
 updateDraftsBadge();
 renderGallery();
 updateLivePatroStrip();
+setInterval(updateNepalClock, 15000);
 
 const btnTodayPatro = $('#btn-create-today-patro');
 if (btnTodayPatro) {

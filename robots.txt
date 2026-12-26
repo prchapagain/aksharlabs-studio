@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aksharlabs.prchapagain.com.np/sitemap.xml

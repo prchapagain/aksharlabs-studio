@@ -1,4 +1,4 @@
-// NepSnap Studio — Canvas Presets, Vector Shapes, Nepali Cultural SVG Art, Snippets & Color Themes
+// AksharLabs Studio — Canvas Presets, Vector Shapes, Nepali Cultural SVG Art, Snippets & Color Themes
 
 export const CANVAS_PRESETS = [
   { id: 'ig-post', name: 'Instagram Post', width: 1080, height: 1080, ratio: '1:1', group: 'square' },

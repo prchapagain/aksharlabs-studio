@@ -1,4 +1,4 @@
-// NepSnap Studio — Lightweight Pure-JS QR Code SVG Generator (Zero External Dependencies)
+// AksharLabs Studio — Lightweight Pure-JS QR Code SVG Generator (Zero External Dependencies)
 // Implements QR Model 2 Byte mode (Versions 1..6, Error Correction L)
 
 const EXP = new Uint8Array(512);

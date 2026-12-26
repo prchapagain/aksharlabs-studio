@@ -1,4 +1,4 @@
-// NepSnap Studio — Nepali Language Engine
+// AksharLabs Studio — Nepali Language Engine
 // Includes: Romanized -> Devanagari transliteration, Unicode <-> Preeti converter + Proofread mode,
 // Nepali numerals, BS/AD date helper, and Web Speech Nepali Voice Typing.
 
@@ -357,11 +357,40 @@ const NEPDATE_CACHE_KEY = 'akshar_nepdate_live_v1';
 let liveNepDateCache = null;
 
 function todayIsoKey() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kathmandu',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+  } catch {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+}
+
+export function getNepalClock() {
   const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kathmandu',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }).format(now);
+    const [timePart, ampm] = fmt.split(' ');
+    const nePeriod = ampm === 'PM' ? 'अपराह्न' : 'बिहान';
+    return {
+      en: `${fmt} NPT`,
+      ne: `${toNepaliDigits(timePart)} ${nePeriod}`,
+    };
+  } catch {
+    return { en: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), ne: '' };
+  }
 }
 
 function normalizeNepDateApi(data) {
