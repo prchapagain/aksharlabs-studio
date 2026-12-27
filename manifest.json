@@ -1,7 +1,7 @@
 {
-  "name": "AksharLabs Studio — Nepali Design Editor",
-  "short_name": "Akshar",
-  "description": "Free mobile-ready Nepali poster & PixelLab-grade design studio with 39+ Devanagari fonts, 3D & gradient text, curved text, local BG remover, QR generator, and watermark-free export.",
+  "name": "अक्षर — AksharLabs Studio",
+  "short_name": "अक्षर",
+  "description": "Free mobile-ready Nepali poster & graphic design studio with 550+ templates, 54+ Devanagari fonts, live Patro cards, Akshar 3D & Texture Fill, local BG remover, QR generator, and watermark-free export.",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",

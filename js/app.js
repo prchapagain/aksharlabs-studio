@@ -2093,7 +2093,10 @@ function openExportModal() {
             ✓ No watermark, no login, no ads, unlimited exports.
           </div>
           <button class="btn btn-primary btn-lg btn-full" id="btn-do-download">Download File</button>
-          <button class="btn btn-secondary btn-sm btn-full" id="btn-do-copy">Copy PNG to Clipboard</button>
+          <div class="row-2">
+            <button class="btn btn-secondary btn-sm" id="btn-do-share">Share (WA / FB)</button>
+            <button class="btn btn-secondary btn-sm" id="btn-do-copy">Copy PNG</button>
+          </div>
           ${state.doc.pages.length > 1 ? `<button class="btn btn-gold btn-sm btn-full" id="btn-do-pdf-all">Export All ${state.doc.pages.length} Slides as PDF</button>` : ''}
         </div>
       </div>
@@ -2126,6 +2129,31 @@ function openExportModal() {
       });
       $('#exp-qual', root).oninput = (e) => { quality = Number(e.target.value) / 100; e.target.nextElementSibling.textContent = e.target.value + '%'; };
       $('#exp-trans', root).onchange = (e) => { transparent = e.target.checked; refreshPreview(); };
+
+      const shareBtn = $('#btn-do-share', root);
+      if (shareBtn) {
+        shareBtn.onclick = async () => {
+          try {
+            const base = sanitizeFile(state.doc.title);
+            const c = await renderPageToCanvas(state.doc, getActivePage(), scale, { transparent: fmt === 'png' && transparent });
+            const mime = fmt === 'jpeg' ? 'image/jpeg' : fmt === 'webp' ? 'image/webp' : 'image/png';
+            const ext = fmt === 'jpeg' ? 'jpg' : fmt === 'webp' ? 'webp' : 'png';
+            const blob = await new Promise((res) => c.toBlob(res, mime, quality));
+            if (!blob) return toast('Export failed.', 'error');
+            const file = new File([blob], `${base}.${ext}`, { type: mime });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: state.doc.title || 'अक्षर डिजाइन', text: 'अक्षर — AksharLabs Studio बाट बनाइएको डिजाइन', files: [file] });
+            } else if (navigator.share) {
+              await navigator.share({ title: 'अक्षर — AksharLabs Studio', url: 'https://aksharlabs.prchapagain.com.np/' });
+            } else {
+              downloadBlob(blob, `${base}.${ext}`);
+              toast('Direct share not supported here — file downloaded!', 'info');
+            }
+          } catch (err) {
+            if (err?.name !== 'AbortError') toast('Could not share right now.', 'error');
+          }
+        };
+      }
 
       $('#btn-do-download', root).onclick = async () => {
         const base = sanitizeFile(state.doc.title);
@@ -2519,47 +2547,102 @@ function openAboutModal() {
   `);
 }
 
+const CATEGORY_HASH_MAP = {
+  festival: 'नेपाली चाडपर्व तथा शुभकामना',
+  patro: 'दैनिक पात्रो तथा तिथि',
+  rashifal: 'धार्मिक, आध्यात्मिक तथा ज्योतिषीय डिजाइन',
+  wedding: 'विवाह तथा निमन्त्रणा कार्ड',
+  birthday: 'जन्मदिन तथा विशेष अवसर',
+  quotes: 'प्रेरणादायी तथा नेपाली उद्धरण',
+  business: 'व्यवसायिक विज्ञापन तथा ब्रान्ड प्रमोशन',
+  news: 'समाचार तथा सार्वजनिक सूचना',
+  tourism: 'पर्यटन तथा नेपालको प्राकृतिक सौन्दर्य',
+  youtube: 'YouTube thumbnails',
+  facebook: 'Facebook covers',
+  instagram: 'Instagram posts तथा stories',
+};
+
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const sub = $('#anya-install-sub');
+  if (sub) sub.textContent = 'Ready to install · 1-tap';
+});
+
+function closeAnyaDrawer() {
+  const dr = $('#anya-drawer');
+  const bd = $('#anya-backdrop');
+  if (!dr) return;
+  dr.classList.remove('open');
+  dr.setAttribute('aria-hidden', 'true');
+  bd?.classList.remove('open');
+}
+
+function openAnyaDrawer() {
+  const dr = $('#anya-drawer');
+  const bd = $('#anya-backdrop');
+  if (!dr) return;
+  closeMobileSheets();
+  dr.classList.add('open');
+  dr.setAttribute('aria-hidden', 'false');
+  bd?.classList.add('open');
+}
+
+function applyCategoryHash(hashKey) {
+  const cat = CATEGORY_HASH_MAP[hashKey];
+  if (!cat) return false;
+  tplCategory = cat;
+  tplLimit = 24;
+  switchView('templates', { skipHistory: true });
+  document.title = `${cat} | अक्षर — AksharLabs Studio`;
+  try { history.pushState({ view: 'templates', hash: hashKey, akshar: true }, '', `#${hashKey}`); } catch { /* ignore */ }
+  $('#explore-heading')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  return true;
+}
+
 function openMoreMenuModal() {
-  openModal(`
-    <div class="modal-header">
-      <h3>अन्य (More Tools &amp; Info)</h3>
-      <button class="icon-btn sm" data-close-modal>✕</button>
-    </div>
-    <div class="modal-body" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-      <button class="btn btn-secondary" id="more-converter" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
-        <span style="font-size:20px;">🔄</span><strong>Unicode ↔ Preeti</strong><small style="color:var(--text-muted);font-weight:500;">Instant Converter</small>
-      </button>
-      <button class="btn btn-secondary" id="more-roman" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
-        <span style="font-size:20px;">⌨️</span><strong>Roman → नेपाली</strong><small style="color:var(--text-muted);font-weight:500;">Easy Typing Tool</small>
-      </button>
-      <button class="btn btn-secondary" id="more-fonts" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
-        <span style="font-size:20px;">🔤</span><strong>Font Upload (.ttf)</strong><small style="color:var(--text-muted);font-weight:500;">Preeti / Kantipur / AMS</small>
-      </button>
-      <button class="btn btn-secondary" id="more-shortcuts" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
-        <span style="font-size:20px;">⚡</span><strong>Shortcuts</strong><small style="color:var(--text-muted);font-weight:500;">Quick Keys Guide</small>
-      </button>
-      <button class="btn btn-secondary" id="more-privacy" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
-        <span style="font-size:20px;">🔒</span><strong>Privacy Policy</strong><small style="color:var(--text-muted);font-weight:500;">100% Local Data</small>
-      </button>
-      <button class="btn btn-secondary" id="more-about" style="height:auto;padding:14px 10px;flex-direction:column;gap:4px;">
-        <span style="font-size:20px;">ℹ️</span><strong>About अक्षर</strong><small style="color:var(--text-muted);font-weight:500;">AksharLabs Studio</small>
-      </button>
-    </div>
-  `, {
-    onMount: (root) => {
-      $('#more-converter', root).onclick = () => openConverterModal();
-      $('#more-roman', root).onclick = () => openRomanNepaliModal();
-      $('#more-fonts', root).onclick = () => $('#input-font-upload')?.click();
-      $('#more-shortcuts', root).onclick = () => openShortcutsModal();
-      $('#more-privacy', root).onclick = () => openPrivacyModal();
-      $('#more-about', root).onclick = () => openAboutModal();
-    },
+  openAnyaDrawer();
+}
+
+function wireAnyaDrawer() {
+  $('#btn-close-anya')?.addEventListener('click', closeAnyaDrawer);
+  $('#anya-backdrop')?.addEventListener('click', closeAnyaDrawer);
+  $('#anya-converter')?.addEventListener('click', () => { closeAnyaDrawer(); openConverterModal(); });
+  $('#anya-roman')?.addEventListener('click', () => { closeAnyaDrawer(); openRomanNepaliModal(); });
+  $('#anya-fonts')?.addEventListener('click', () => { closeAnyaDrawer(); $('#input-font-upload')?.click(); });
+  $('#anya-shortcuts')?.addEventListener('click', () => { closeAnyaDrawer(); openShortcutsModal(); });
+  $('#anya-theme')?.addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    closeAnyaDrawer();
+  });
+  $('#anya-privacy')?.addEventListener('click', () => { closeAnyaDrawer(); openPrivacyModal(); });
+  $('#anya-about')?.addEventListener('click', () => { closeAnyaDrawer(); openAboutModal(); });
+  $('#anya-install')?.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (outcome === 'accepted') toast('अक्षर app installed!', 'success');
+      closeAnyaDrawer();
+    } else {
+      closeAnyaDrawer();
+      toast('Browser menu → "Add to Home Screen" बाट install गर्नुहोस्।', 'info');
+    }
+  });
+  $$('[data-anya-hash]').forEach((btn) => {
+    btn.onclick = () => {
+      closeAnyaDrawer();
+      applyCategoryHash(btn.dataset.anyaHash);
+    };
   });
 }
 
 // ─── Global Event Wiring ─────────────────────────────────────────────
 function bindEvents() {
   applyTheme();
+  wireAnyaDrawer();
   $('#btn-theme-toggle').onclick = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     applyTheme();
@@ -2997,13 +3080,19 @@ function openLivePatroCard(info = getTodayNepaliDate()) {
 
 // ─── Native Mobile App Back Button (History Guard) ──────────────────
 function setupAppBackNavigation() {
+  const initHash = (location.hash || '').replace(/^#/, '').toLowerCase();
   try {
     if (!history.state || !history.state.akshar) {
-      history.replaceState({ view: 'templates', akshar: true }, '', '#home');
+      history.replaceState({ view: 'templates', hash: initHash || 'home', akshar: true }, '', initHash ? `#${initHash}` : '#home');
     }
   } catch { /* ignore */ }
 
   window.addEventListener('popstate', (ev) => {
+    if ($('#anya-drawer')?.classList.contains('open')) {
+      closeAnyaDrawer();
+      try { history.pushState({ view: state.view, akshar: true }, '', state.view === 'templates' ? '#home' : `#${state.view}`); } catch { /* ignore */ }
+      return;
+    }
     const modalRoot = $('#modal-root');
     if (modalRoot && modalRoot.children.length > 0) {
       modalRoot.innerHTML = '';
@@ -3027,6 +3116,7 @@ function setupAppBackNavigation() {
       tplSearch = '';
       const s = $('#tpl-search-input');
       if (s) s.value = '';
+      document.title = 'अक्षर — AksharLabs Studio | Free Nepali Poster & Graphic Design App';
       renderGallery();
       try { history.pushState({ view: 'templates', akshar: true }, '', '#home'); } catch { /* ignore */ }
     }
@@ -3039,7 +3129,12 @@ loadActiveOrDefault();
 bindEvents();
 setupAppBackNavigation();
 updateDraftsBadge();
-renderGallery();
+const _initHashKey = (location.hash || '').replace(/^#/, '').toLowerCase();
+if (_initHashKey && CATEGORY_HASH_MAP[_initHashKey]) {
+  applyCategoryHash(_initHashKey);
+} else {
+  renderGallery();
+}
 updateLivePatroStrip();
 setInterval(updateNepalClock, 15000);
 

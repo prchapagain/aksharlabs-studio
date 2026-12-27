@@ -500,10 +500,94 @@
   <input type="file" id="input-font-upload" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
   <input type="file" id="input-backup-upload" accept=".json" class="hidden" />
 
+  <!-- Left-Side Slide-Over अन्य (More) Drawer Menu -->
+  <div class="anya-backdrop" id="anya-backdrop"></div>
+  <aside class="anya-drawer" id="anya-drawer" aria-label="अन्य मेनु" aria-hidden="true">
+    <div class="anya-drawer-head">
+      <div class="anya-brand">
+        <img src="assets/icon-akshar.svg" alt="अक्षर" />
+        <div>
+          <strong>अक्षर</strong>
+          <span>AksharLabs Studio</span>
+        </div>
+      </div>
+      <button class="icon-btn sm" id="btn-close-anya" title="Close menu" aria-label="Close menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="anya-drawer-body">
+      <div class="anya-section-label">Design Tools</div>
+      <button class="anya-item" id="anya-converter">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+        <span class="anya-copy"><strong>Unicode ↔ Preeti</strong><small>Instant converter</small></span>
+      </button>
+      <button class="anya-item" id="anya-roman">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span>
+        <span class="anya-copy"><strong>Roman → नेपाली</strong><small>Easy typing tool</small></span>
+      </button>
+      <button class="anya-item" id="anya-fonts">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+        <span class="anya-copy"><strong>Upload Font (.ttf/.otf)</strong><small>Preeti, Kantipur, Ganesh, AMS</small></span>
+      </button>
+      <button class="anya-item" id="anya-shortcuts">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span class="anya-copy"><strong>Shortcuts</strong><small>Keyboard quick keys</small></span>
+      </button>
+
+      <div class="anya-section-label">Quick Categories</div>
+      <button class="anya-item" data-anya-hash="festival">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg></span>
+        <span class="anya-copy"><strong>नेपाली चाडपर्व</strong><small>Dashain, Tihar, Chhath, Holi</small></span>
+      </button>
+      <button class="anya-item" data-anya-hash="patro">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span class="anya-copy"><strong>दैनिक पात्रो र पञ्चाङ्ग</strong><small>Live BS/AD date cards</small></span>
+      </button>
+      <button class="anya-item" data-anya-hash="rashifal">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="anya-copy"><strong>धार्मिक तथा राशिफल</strong><small>Horoscope &amp; spiritual posters</small></span>
+      </button>
+      <button class="anya-item" data-anya-hash="wedding">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="anya-copy"><strong>विवाह तथा निमन्त्रणा</strong><small>Wedding &amp; invitation cards</small></span>
+      </button>
+      <button class="anya-item" data-anya-hash="news">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg></span>
+        <span class="anya-copy"><strong>समाचार तथा सूचना</strong><small>News &amp; public notices</small></span>
+      </button>
+
+      <div class="anya-section-label">App</div>
+      <button class="anya-item" id="anya-install">
+        <span class="anya-ico anya-ico-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        <span class="anya-copy"><strong>Install App</strong><small id="anya-install-sub">Add अक्षर to Home Screen</small></span>
+      </button>
+      <button class="anya-item" id="anya-theme">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span class="anya-copy"><strong>Theme (Light / Dark)</strong><small>Switch studio appearance</small></span>
+      </button>
+
+      <div class="anya-section-label">Information</div>
+      <button class="anya-item" id="anya-privacy">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="anya-copy"><strong>Privacy Policy</strong><small>100% browser-local data</small></span>
+      </button>
+      <button class="anya-item" id="anya-about">
+        <span class="anya-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+        <span class="anya-copy"><strong>About अक्षर</strong><small>AksharLabs Studio v2.5</small></span>
+      </button>
+    </div>
+
+    <div class="anya-drawer-foot">
+      <span>aksharlabs.prchapagain.com.np</span>
+      <span class="free-badge">100% Free</span>
+    </div>
+  </aside>
+
   <div id="modal-root"></div>
   <div id="toast-container" class="toast-container"></div>
 
-  <script type="module" src="js/app.js?v=akshar16"></script>
+  <script type="module" src="js/app.js?v=akshar17"></script>
   <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
